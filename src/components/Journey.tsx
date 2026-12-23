@@ -36,7 +36,6 @@ const Journey = () => {
       title: "Graphic Designer",
       description: "Joined ProcessDrive India (Tirupattur), designing logos, websites, responsive interfaces, wireframes, prototypes and marketing collateral",
       icon: <Zap className="w-6 h-6" />,
-      tools: ["🎨", "📐", "🖌️", "💡"],
       gradient: "from-blue-500 to-blue-600"
     },
     {
@@ -44,7 +43,6 @@ const Journey = () => {
       title: "UI/UX & Motion Production",
       description: "Produced explainer videos, product animations, promotional videos and reels with After Effects and DaVinci Resolve for internal and client brands",
       icon: <Users className="w-6 h-6" />,
-      tools: ["🎬", "📱", "🎭", "⚡"],
       gradient: "from-purple-500 to-purple-600"
     },
     {
@@ -52,7 +50,6 @@ const Journey = () => {
       title: "Promoted to Lead Designer",
       description: "Leading branding, UI/UX, motion, video and AI creative production for RentAsst and AIM2C at ProcessDrive India (Hosur). Extra Mile Award 2025",
       icon: <Crown className="w-6 h-6" />,
-      tools: ["👑", "🚀", "🎯", "💼"],
       gradient: "from-emerald-500 to-emerald-600"
     },
     {
@@ -60,7 +57,6 @@ const Journey = () => {
       title: "AI Visual & Video Lead",
       description: "Blending generative AI with traditional production across campaigns and launch films. Awarded Creative All-Rounder Award (Dec 2026)",
       icon: <Sparkles className="w-6 h-6" />,
-      tools: ["✨", "🤖", "🎥", "🏆"],
       gradient: "from-yellow-500 to-yellow-600",
       isHighlight: true
     }
@@ -150,7 +146,7 @@ const Journey = () => {
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
             >
-              <div className={`relative h-80 bg-gradient-to-br ${card.gradient} rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 overflow-hidden ${
+              <div className={`relative h-full min-h-[260px] bg-gradient-to-br ${card.gradient} rounded-2xl p-6 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 overflow-hidden ${
                 card.isHighlight ? 'ring-4 ring-yellow-400/50' : ''
               }`}>
                 {/* Background Pattern */}
@@ -185,22 +181,9 @@ const Journey = () => {
                   </h3>
 
                   {/* Description */}
-                  <p className="text-sm opacity-90 leading-relaxed mb-4 flex-grow">
+                  <p className="text-sm opacity-90 leading-relaxed flex-grow">
                     {card.description}
                   </p>
-
-                  {/* Tools */}
-                  <div className="flex justify-center space-x-2 mt-auto">
-                    {card.tools.map((tool, toolIndex) => (
-                      <span 
-                        key={toolIndex} 
-                        className="text-lg hover:scale-125 transition-transform duration-200 cursor-pointer"
-                        title={`Tool ${toolIndex + 1}`}
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
                 {/* Hover Effect */}
