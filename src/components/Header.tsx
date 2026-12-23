@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, Download, ExternalLink } from 'lucide-react';
 import profile from '../assets/profile01.png';
-import resumePDF from '../assets/Aravindhan-Resume.pdf';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -54,8 +53,7 @@ const Header = () => {
   };
 
   const handleDownloadResume = () => {
-    //window.open('/Aravindhan-Resume.pdf', '_blank');
-    window.open(resumePDF, '_blank');
+    window.open(`${import.meta.env.BASE_URL}Aravindhan_P_Resume.pdf`, '_blank');
   };
 
   const navItems = [
@@ -95,7 +93,7 @@ const Header = () => {
                     Aravindhan P
                   </h1>
                   <p className="text-sm text-slate-300">
-                    Creative Designer
+                    Lead Designer · AI Visual Creator
                   </p>
                 </div>
               </div>

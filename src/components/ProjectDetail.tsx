@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, CheckCircle, Play, Award, Users, Zap } from 'lucide-react';
+import { ArrowLeft, ExternalLink, CheckCircle, Play, Award, Zap } from 'lucide-react';
 import profile from '../assets/profile01.png';
-
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
@@ -35,7 +34,7 @@ const ProjectDetail = () => {
         'Website Design & Complete Assets',
         'Brand Guidelines & Standards Documentation'
       ],
-      tools: ['Adobe Illustrator', 'After Effects', 'Figma', 'Photoshop', 'Mockflow', 'Canva'],
+      tools: ['Adobe Illustrator', 'After Effects', 'Premiere Pro', 'Figma', 'Photoshop', 'DaVinci Resolve', 'Generative AI'],
       achievements: [
         'Complete visual identity overhaul',
         'Multi-language video content production',
@@ -53,6 +52,46 @@ const ProjectDetail = () => {
         'https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=600',
         'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=600',
         'https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=600'
+      ]
+    },
+    aim2c: {
+      title: 'AIM2C',
+      subtitle: 'Branding, UI/UX, Motion & AI Creative Production',
+      description: 'End-to-end creative direction and design execution across branding, UI/UX, motion graphics, video and AI-powered visual production.',
+      category: 'Lead Project · AI & Brand Systems',
+      image: 'https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      gradient: 'from-cyan-500 to-blue-600',
+      overview: 'As Lead Designer at ProcessDrive India, I lead design execution for AIM2C across brand identity, UI/UX, motion graphics, video and AI creative production—coordinating with development, marketing and business teams from concept and storyboard to final output.',
+      challenge: 'Deliver cohesive, high-impact visual storytelling across branding, product experiences, marketing assets and video while maintaining consistency across channels.',
+      solution: 'Combined traditional design and motion workflows with generative AI for ideation, visual creation and cinematic video production, alongside mentoring and creative review.',
+      deliverables: [
+        'Brand Identity & Visual System',
+        'UI/UX & Marketing Collateral',
+        'Product Animations & Motion Graphics',
+        'AI-Generated Visuals & Campaign Assets',
+        'Cinematic AI Video Content',
+        'Concept Storyboards & Final Production',
+        'Cross-Channel Visual Consistency Guidelines',
+        'Team Mentoring & Creative Quality Review'
+      ],
+      tools: ['Figma', 'Photoshop', 'Illustrator', 'After Effects', 'DaVinci Resolve', 'Google Flow', 'Google Veo', 'Kling AI', 'Runwayml', 'Nano Banana', 'ElevenLabs', 'HeyGen'],
+      achievements: [
+        'Unified creative execution across brand, UI/UX, motion and AI video',
+        'Integrated generative AI into day-to-day production workflows',
+        'End-to-end delivery partnership with dev, marketing and business teams',
+        'Maintained quality control and consistency through creative reviews'
+      ],
+      impact: {
+        roleScope: 'End-to-end Design Lead',
+        workflow: 'AI + Traditional Production',
+        channels: 'Brand, UI/UX, Motion & Video'
+      },
+      testimonial: 'Leading creative delivery from concept and storyboard through final output with consistent quality across every brand touchpoint.',
+      gallery: [
+        'https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=600',
+        'https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=600',
+        'https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=600',
+        'https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg?auto=compress&cs=tinysrgb&w=600'
       ]
     },
     processdrive: {
@@ -252,14 +291,14 @@ const ProjectDetail = () => {
             <div className="flex items-center space-x-3">
               <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-white">
                 <img 
-                  src={profile} 
+                  src={profile}
                   alt="Aravindhan P"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="hidden sm:block">
                 <p className="text-white font-semibold">Aravindhan P</p>
-                <p className="text-slate-400 text-sm">Creative Designer</p>
+                <p className="text-slate-400 text-sm">Lead Designer · AI Visual Creator</p>
               </div>
             </div>
           </div>

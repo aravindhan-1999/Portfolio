@@ -29,11 +29,20 @@ const Projects = () => {
     {
       id: 'rentasst',
       title: 'Smart Rental Platform',
-      subtitle: 'Complete Brand Transformation',
-      description: 'Full brand identity design including logo, UI/UX for mobile and web applications, explainer videos in Tamil and English, app demo videos, comprehensive print media, SMO posters, and complete website assets.',
-      category: 'Full Brand Identity',
+      subtitle: 'Rental Management Brand & AI Production',
+      description: 'Led full brand identity, web/mobile UI/UX, dashboards, explainer and demo videos in Tamil and English, AI-generated visuals, cinematic video content, print media, SMO posters, and complete website assets.',
+      category: 'Lead Project · Full Brand Identity',
       image: 'https://images.pexels.com/photos/265087/pexels-photo-265087.jpeg?auto=compress&cs=tinysrgb&w=800',
       gradient: 'from-coral-500 to-coral-600'
+    },
+    {
+      id: 'aim2c',
+      title: 'AIM2C',
+      subtitle: 'Branding, UI/UX, Motion & AI Creative',
+      description: 'Led end-to-end design execution across branding, UI/UX, motion graphics, video and AI creative production—creating brand identities, marketing assets, product animations, AI-generated visuals and cinematic video content.',
+      category: 'Lead Project · AI & Brand Systems',
+      image: 'https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=800',
+      gradient: 'from-cyan-500 to-blue-600'
     },
     {
       id: 'processdrive',
@@ -65,8 +74,8 @@ const Projects = () => {
     {
       id: 'others',
       title: 'Multi-Brand Creative Works',
-      subtitle: 'Diverse Creative Portfolio',
-      description: 'A showcase of logos, animations, posters, illustrations, and mixed-media works across campaigns.',
+      subtitle: '3+ Client Brands & Diverse Portfolio',
+      description: 'Created marketing visuals, social media content and promotional videos for 3+ external client brands—maintaining brand consistency and supporting campaigns through AI-assisted workflows.',
       category: 'Multi-Client Portfolio',
       image: 'https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg?auto=compress&cs=tinysrgb&w=800',
       gradient: 'from-indigo-500 to-indigo-600'

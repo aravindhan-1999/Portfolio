@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Download } from 'lucide-react';
-import resumePDF from '../assets/Aravindhan-Resume.pdf';
+import { Download, Award, GraduationCap, Briefcase } from 'lucide-react';
 
 const About = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -39,16 +38,31 @@ const About = () => {
   };
 
   const handleDownloadResume = () => {
-    //window.open('/Aravindhan_Resume_1.pdf', '_blank');
-    //window.open(resumePDF, '_blank');
-    const link = document.createElement("a");
-    link.href = resumePDF; // your file path
-    link.setAttribute("download", "Aravindhan_Resume.pdf"); // file name
+    const link = document.createElement('a');
+    link.href = `${import.meta.env.BASE_URL}Aravindhan_P_Resume.pdf`;
+    link.setAttribute('download', 'Aravindhan_P_Resume.pdf');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    
   };
+
+  const awards = [
+    {
+      title: 'Creative All-Rounder Award',
+      meta: 'December 2026 · ProcessDrive India',
+      description: 'Recognized for graphic design, UI/UX, motion graphics, video and AI visual creativity.'
+    },
+    {
+      title: 'Extra Mile Award 2025',
+      meta: 'ProcessDrive India',
+      description: 'Design initiative contributions across brands.'
+    },
+    {
+      title: 'Best Performer Award',
+      meta: 'ProcessDrive India',
+      description: 'Quality work across graphic design, motion graphics and UI/UX.'
+    }
+  ];
 
   return (
     <section ref={sectionRef} id="about" className="py-20 bg-slate-800 relative overflow-hidden">
@@ -72,11 +86,53 @@ const About = () => {
           </h2>
           <div className="max-w-4xl mx-auto space-y-6 text-lg text-slate-300 leading-relaxed">
             <p>
-              With nearly 3 years in the creative industry, I've learned that design isn't just about beauty—it's about solving problems, telling stories, and forging emotional connections.
+              Lead Designer with <span className="text-white font-semibold">4.5+ years of experience</span> across graphic design, UI/UX, motion graphics, video editing, and AI-powered visual creation.
             </p>
             <p>
-              As a Design Team Lead in 2025, I nurture creativity, mentor teammates, and push boundaries to create lasting impact through thoughtful design.
+              I lead multidisciplinary workflows, develop brand identities and digital experiences, and combine generative AI with traditional production to deliver compelling visual stories—from concept and storyboard to final output.
             </p>
+          </div>
+
+          {/* Quick Stats */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mt-10">
+            <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
+              <div className="w-10 h-10 bg-coral-500/20 rounded-xl flex items-center justify-center text-coral-400 mx-auto mb-3">
+                <Briefcase className="w-5 h-5" />
+              </div>
+              <p className="text-2xl font-bold text-white">4.5+ Years</p>
+              <p className="text-sm text-slate-400 mt-1">Design, Motion & AI Production</p>
+            </div>
+            <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
+              <div className="w-10 h-10 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mx-auto mb-3">
+                <Award className="w-5 h-5" />
+              </div>
+              <p className="text-2xl font-bold text-white">3 Awards</p>
+              <p className="text-sm text-slate-400 mt-1">At ProcessDrive India</p>
+            </div>
+            <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
+              <div className="w-10 h-10 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 mx-auto mb-3">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <p className="text-2xl font-bold text-white">B.E. ECE</p>
+              <p className="text-sm text-slate-400 mt-1">GCE Dharmapuri · 2017–2021</p>
+            </div>
+          </div>
+
+          {/* Awards & Education */}
+          <div className="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto mt-10 text-left">
+            {awards.map((award, index) => (
+              <div
+                key={index}
+                className="bg-slate-900/50 border border-slate-700 hover:border-coral-400/50 rounded-2xl p-5 transition-colors duration-300"
+              >
+                <div className="flex items-center space-x-2 text-coral-400 mb-2">
+                  <Award className="w-4 h-4 flex-shrink-0" />
+                  <span className="text-xs font-semibold uppercase tracking-wide">{award.meta}</span>
+                </div>
+                <h3 className="text-white font-bold text-base mb-1">{award.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{award.description}</p>
+              </div>
+            ))}
           </div>
           
           {/* CTA Buttons */}

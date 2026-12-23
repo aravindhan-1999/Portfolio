@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mail, MapPin, Linkedin, MessageCircle, Phone, Instagram, Facebook, Youtube, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, MessageCircle, Instagram, Facebook, Youtube, Twitter } from 'lucide-react';
 
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -89,38 +89,47 @@ const Contact = () => {
               </p>
 
               {/* Contact Methods */}
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div className="group text-center">
-                  <div className="w-16 h-16 bg-green-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-green-400 group-hover:bg-green-500/30 transition-colors duration-200 mx-auto mb-4 border border-green-400/20">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+                <a href="mailto:aravindhan1908@gmail.com" className="group text-center">
+                  <div className="w-16 h-16 bg-coral-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-coral-400 group-hover:bg-coral-500/30 transition-colors duration-200 mx-auto mb-4 border border-coral-400/20">
+                    <Mail className="w-7 h-7" />
+                  </div>
+                  <p className="text-slate-400 text-sm mb-2">Email</p>
+                  <p className="text-white font-medium text-sm">aravindhan1908</p>
+                  <p className="text-slate-400 text-xs">@gmail.com</p>
+                </a>
+
+                <a href="tel:+918270969129" className="group text-center">
+                  <div className="w-16 h-16 bg-emerald-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500/30 transition-colors duration-200 mx-auto mb-4 border border-emerald-400/20">
                     <Phone className="w-7 h-7" />
                   </div>
                   <p className="text-slate-400 text-sm mb-2">Phone</p>
-                  <p className="text-white font-medium">+91 82709 69129</p>
-                </div>
+                  <p className="text-white font-medium text-sm">+91 8270969129</p>
+                </a>
 
-                <div className="group text-center">
+                <a href="https://linkedin.com/in/aravindhan-profile/" target="_blank" rel="noopener noreferrer" className="group text-center">
                   <div className="w-16 h-16 bg-blue-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-blue-400 group-hover:bg-blue-500/30 transition-colors duration-200 mx-auto mb-4 border border-blue-400/20">
                     <Linkedin className="w-7 h-7" />
                   </div>
                   <p className="text-slate-400 text-sm mb-2">LinkedIn</p>
-                  <p className="text-white font-medium">aravindhan-profile</p>
-                </div>
+                  <p className="text-white font-medium text-sm">aravindhan-profile</p>
+                </a>
 
                 <div className="group text-center">
                   <div className="w-16 h-16 bg-purple-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-purple-400 group-hover:bg-purple-500/30 transition-colors duration-200 mx-auto mb-4 border border-purple-400/20">
                     <MapPin className="w-7 h-7" />
                   </div>
                   <p className="text-slate-400 text-sm mb-2">Location</p>
-                  <p className="text-white font-medium">India</p>
+                  <p className="text-white font-medium text-sm">Hosur, India</p>
                 </div>
 
-                <div className="group text-center">
+                <a href="https://www.behance.net/aravindhan-19" target="_blank" rel="noopener noreferrer" className="group text-center">
                   <div className="w-16 h-16 bg-pink-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-pink-400 group-hover:bg-pink-500/30 transition-colors duration-200 mx-auto mb-4 border border-pink-400/20">
                     <MessageCircle className="w-7 h-7" />
                   </div>
                   <p className="text-slate-400 text-sm mb-2">Behance</p>
-                  <p className="text-white font-medium">aravindhan-19</p>
-                </div>
+                  <p className="text-white font-medium text-sm">aravindhan-19</p>
+                </a>
               </div>
             </div>
           </div>
@@ -146,7 +155,7 @@ const Contact = () => {
             </a>
 
             <a 
-              href="https://linkedin.com/in/aravindhan-profile"
+              href="https://linkedin.com/in/aravindhan-profile/"
               target="_blank"
               rel="noopener noreferrer"
               className="group border-2 border-slate-600 bg-slate-700/50 backdrop-blur-sm text-slate-200 hover:bg-slate-600 hover:text-white px-8 py-4 rounded-full font-semibold flex items-center justify-center space-x-3 transition-all duration-300 hover:scale-105"
@@ -180,7 +189,7 @@ const Contact = () => {
               Designed & Developed with <span className="text-coral-400">❤️</span> by Aravindhan P
             </p>
             <p className="text-slate-500 text-sm mt-2">
-              © 2025 All rights reserved
+              © 2026 All rights reserved
             </p>
           </div>
         </div>

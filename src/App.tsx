@@ -13,7 +13,7 @@ import ProjectDetail from './components/ProjectDetail';
 function HomePage() {
   useEffect(() => {
     // Update document title
-    document.title = "Aravindhan P - Creative Designer";
+    document.title = "Aravindhan P - Lead Designer | AI Visual Creator | AI Video Editor";
     
     // Add smooth scrolling behavior with offset
     const handleSmoothScroll = (e: Event) => {

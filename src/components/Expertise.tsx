@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Palette, Monitor, Video, Zap } from 'lucide-react';
+import { Palette, Sparkles, Video, Users } from 'lucide-react';
 
 const Expertise = () => {
   const [activeExpertise, setActiveExpertise] = useState(0);
@@ -26,38 +26,38 @@ const Expertise = () => {
   const expertiseAreas = [
     {
       icon: <Palette className="w-8 h-8" />,
-      title: "Graphic Design",
-      description: "Creating compelling visual identities that tell your brand's story",
-      services: ["Logo Design", "Brand Identity", "Print Design", "Marketing Materials"],
-      tools: ["Adobe Illustrator", "Photoshop", "InDesign", "Canva"],
-      projectTypes: ["Brand Guidelines", "Business Cards", "Brochures", "Social Media Graphics"],
+      title: "Design & Product",
+      description: "Brand systems, graphic design, and intuitive web, mobile & dashboard experiences",
+      services: ["Brand Identity", "Graphic Design", "UI/UX & Design Systems", "Wireframing & Prototyping", "Responsive Web", "Mobile Apps", "Dashboards", "Event Collateral"],
+      tools: ["Photoshop", "Illustrator", "Figma", "Canva"],
+      projectTypes: ["Brand Systems & Mascots", "Web & Mobile UI", "SaaS Dashboards"],
       gradient: "from-coral-500 to-coral-600"
     },
     {
-      icon: <Monitor className="w-8 h-8" />,
-      title: "UI/UX Design", 
-      description: "Crafting intuitive digital experiences that users love",
-      services: ["Web Design", "App Mockups", "User Research", "Wireframing"],
-      tools: ["Figma", "Adobe XD", "Sketch", "Webflow"],
-      projectTypes: ["Mobile Apps", "Websites", "Dashboards", "Prototypes"],
+      icon: <Sparkles className="w-8 h-8" />,
+      title: "AI Visual Creation",
+      description: "Combining generative AI with creative direction for brand-consistent visual storytelling",
+      services: ["AI Visual Creation", "Prompt Engineering", "Concept Ideation", "AI-Assisted Illustration", "Campaign Visuals", "Visual Storytelling"],
+      tools: ["Claude", "ChatGPT", "Gemini", "Nano Banana"],
+      projectTypes: ["AI Campaign Assets", "Brand-Consistent Illustrations", "Concept Storyboards"],
       gradient: "from-blue-500 to-blue-600"
     },
     {
       icon: <Video className="w-8 h-8" />,
-      title: "Video Editing",
-      description: "Bringing stories to life through dynamic video content",
-      services: ["Social Media Content", "Product Demos", "Corporate Videos", "Event Coverage"],
-      tools: ["DaVinci Resolve", "Premiere Pro", "After Effects", "Filmora"],
-      projectTypes: ["Explainer Videos", "Promotional Content", "Event Highlights", "Product Demos"],
+      title: "AI Video & Motion",
+      description: "Cinematic video editing, motion graphics, 2D animation and multilingual launch films",
+      services: ["AI Video Editing", "Motion Graphics", "Video Editing", "2D Animation", "Explainer Videos", "Product Animations", "Multilingual Launch Films", "Promotional Reels"],
+      tools: ["After Effects", "DaVinci Resolve", "Premiere Pro", "Google Flow", "Google Veo", "Kling AI", "Runwayml"],
+      projectTypes: ["Launch Films", "Product Animations", "Cinematic AI Video"],
       gradient: "from-purple-500 to-purple-600"
     },
     {
-      icon: <Zap className="w-8 h-8" />,
-      title: "Motion Graphics",
-      description: "Animating ideas with creativity and technical precision",
-      services: ["Explainer Videos", "Character Animation", "GIF Creation", "Title Sequences"],
-      tools: ["After Effects", "Adobe Animate", "Blender", "Lottie"],
-      projectTypes: ["Logo Animations", "Character Design", "Interactive GIFs", "Title Cards"],
+      icon: <Users className="w-8 h-8" />,
+      title: "Audio, 3D & Leadership",
+      description: "3D & voice/avatar workflows paired with mentoring, creative review and delivery ownership",
+      services: ["3D & AI-Assisted 3D", "Voice & Avatar Production", "Team Mentoring", "Creative Review", "Quality Control", "Workflow Management", "Requirement Analysis", "Project Coordination"],
+      tools: ["ElevenLabs", "HeyGen", "Blender", "Blender MCP"],
+      projectTypes: ["3D Visuals & Assets", "AI Voice/Avatar Content", "Cross-Team Delivery"],
       gradient: "from-emerald-500 to-emerald-600"
     }
   ];
@@ -70,7 +70,7 @@ const Expertise = () => {
             My <span className="text-coral-400">Expertise</span>
           </h2>
           <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-            Multidisciplinary creative skills honed through years of passionate practice and professional growth
+            Multidisciplinary skills uniting graphic design, UI/UX, motion, video, generative AI, and creative leadership
           </p>
         </div>
 
@@ -145,7 +145,7 @@ const Expertise = () => {
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             {expertiseAreas[activeExpertise].services.map((service, index) => (
               <div 
                 key={index}
@@ -156,6 +156,18 @@ const Expertise = () => {
                   <div className="w-2 h-2 bg-coral-400 rounded-full group-hover:scale-150 transition-transform duration-200"></div>
                 </div>
               </div>
+            ))}
+          </div>
+
+          <div className="pt-6 border-t border-slate-600/60 flex flex-wrap items-center gap-2">
+            <span className="text-slate-400 text-sm font-semibold mr-2">Tools:</span>
+            {expertiseAreas[activeExpertise].tools.map((tool, index) => (
+              <span
+                key={index}
+                className="px-3 py-1 bg-slate-800/70 border border-slate-600 text-slate-200 text-sm rounded-full"
+              >
+                {tool}
+              </span>
             ))}
           </div>
         </div>

@@ -8,11 +8,12 @@ const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
   
   const workShowcase = [
+    "AI Visual Creation",
+    "AI Video Editing",
     "Brand Identity Design",
-    "UI/UX Development", 
-    "Motion Graphics",
-    "Video Production",
-    "Team Leadership"
+    "UI/UX & Design Systems",
+    "Motion Graphics & 3D",
+    "Creative Team Leadership"
   ];
 
   useEffect(() => {
@@ -66,7 +67,7 @@ const Hero = () => {
         <div className={`mb-8 relative transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="w-40 h-40 mx-auto rounded-full overflow-hidden border-8 border-white shadow-2xl">
             <img 
-              src={profile} 
+              src={profile}
               alt="Aravindhan P"
               className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
             />
@@ -79,8 +80,11 @@ const Hero = () => {
             Hi, I'm <span className="bg-gradient-to-r from-coral-400 to-coral-600 bg-clip-text text-transparent">Aravindhan P</span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-slate-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Creative Designer, UI/UX Enthusiast & Motion Artist
+          <p className="text-xl md:text-2xl text-slate-300 mb-3 max-w-3xl mx-auto leading-relaxed font-medium">
+            Lead Designer <span className="text-coral-400">|</span> AI Visual Creator <span className="text-coral-400">|</span> AI Video Editor
+          </p>
+          <p className="text-base md:text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
+            4.5+ years crafting brand identities, digital experiences, motion graphics, and AI-powered visual stories.
           </p>
         </div>
 

@@ -1,18 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Calendar, Award, Users, Zap, Crown, Download } from 'lucide-react';
-import photoshop from '../assets/photoshop.png';
-import illustrator from '../assets/illustrator.png';
-import afterEffects from '../assets/after-effects.png';
-import figma from '../assets/figma.png';
-import davinci from '../assets/DaVinci_Resolve.png';
-import canva from '../assets/Canva.png';
-import blender from '../assets/Blender.png';
-import webflow from '../assets/webflow.png';
-import animate from '../assets/adobe-animate.png';
-import filmora from '../assets/filmora.png';
-import premiere from '../assets/premiere-pro.png';
-import indesign from '../assets/indesign.png';
-import resumePDF from '../assets/Aravindhan-Resume.pdf';
+import { Calendar, Users, Zap, Crown, Download, Briefcase, MapPin, Sparkles, GraduationCap } from 'lucide-react';
+import photoshopIcon from '../assets/photoshop.png';
+import illustratorIcon from '../assets/illustrator.png';
+import afterEffectsIcon from '../assets/after-effects.png';
+import figmaIcon from '../assets/figma.png';
+import davinciIcon from '../assets/DaVinci_Resolve.png';
+import canvaIcon from '../assets/Canva.png';
+import blenderIcon from '../assets/Blender.png';
+import premiereProIcon from '../assets/premiere-pro.png';
 
 const Journey = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -38,72 +33,91 @@ const Journey = () => {
   const journeyCards = [
     {
       year: "2022",
-      title: "Design Journey Begins",
-      description: "Started as a passionate graphic designer, diving deep into Adobe Creative Suite and foundational design principles",
+      title: "Graphic Designer",
+      description: "Joined ProcessDrive India (Tirupattur), designing logos, websites, responsive interfaces, wireframes, prototypes and marketing collateral",
       icon: <Zap className="w-6 h-6" />,
       tools: ["🎨", "📐", "🖌️", "💡"],
       gradient: "from-blue-500 to-blue-600"
     },
     {
-      year: "2023", 
-      title: "Expanding Horizons",
-      description: "Mastered UI/UX design and video editing, exploring motion graphics with DaVinci Resolve and After Effects",
-      icon: <Award className="w-6 h-6" />,
+      year: "2023–24", 
+      title: "UI/UX & Motion Production",
+      description: "Produced explainer videos, product animations, promotional videos and reels with After Effects and DaVinci Resolve for internal and client brands",
+      icon: <Users className="w-6 h-6" />,
       tools: ["🎬", "📱", "🎭", "⚡"],
       gradient: "from-purple-500 to-purple-600"
     },
     {
-      year: "2024",
-      title: "Professional Growth",
-      description: "Enhanced expertise across multiple creative disciplines, building comprehensive project portfolios and client relationships",
-      icon: <Users className="w-6 h-6" />,
-      tools: ["🚀", "📊", "🎯", "💼"],
+      year: "2025",
+      title: "Promoted to Lead Designer",
+      description: "Leading branding, UI/UX, motion, video and AI creative production for RentAsst and AIM2C at ProcessDrive India (Hosur). Extra Mile Award 2025",
+      icon: <Crown className="w-6 h-6" />,
+      tools: ["👑", "🚀", "🎯", "💼"],
       gradient: "from-emerald-500 to-emerald-600"
     },
     {
-      year: "2025",
-      title: "Design Team Lead",
-      description: "Promoted to Lead – Design Team at ProcessDrive India, mentoring creators and delivering exceptional creative solutions",
-      icon: <Crown className="w-6 h-6" />,
-      tools: ["👑", "🌟", "🎖️", "🏆"],
+      year: "2026",
+      title: "AI Visual & Video Lead",
+      description: "Blending generative AI with traditional production across campaigns and launch films. Awarded Creative All-Rounder Award (Dec 2026)",
+      icon: <Sparkles className="w-6 h-6" />,
+      tools: ["✨", "🤖", "🎥", "🏆"],
       gradient: "from-yellow-500 to-yellow-600",
       isHighlight: true
     }
   ];
 
-  const toolsAndTechnologies = [
-    { name: "Adobe Photoshop", icon: photoshop, category: "Design" },
-    { name: "Adobe Illustrator", icon: illustrator, category: "Design" },
-    { name: "Adobe After Effects", icon: afterEffects, category: "Motion" },
-    { name: "Figma", icon: figma, category: "UI/UX" },
-    { name: "DaVinci Resolve", icon: davinci, category: "Video" },
-    { name: "Canva", icon: canva, category: "Design" },
-    { name: "Blender", icon: blender, category: "3D" },
-    { name: "Webflow", icon: webflow, category: "Web" },
-    { name: "Adobe Animate", icon: animate, category: "Animation" },
-    { name: "Wondershare Filmora", icon: filmora, category: "Video" },
-    { name: "Premiere Pro", icon: premiere, category: "Video" },
-    { name: "InDesign", icon: indesign, category: "Print" }
+  const experiences = [
+    {
+      role: "Lead Designer",
+      period: "06/2025 – Present",
+      company: "ProcessDrive India Pvt. Ltd.",
+      location: "Hosur",
+      highlights: [
+        "Lead design execution across branding, UI/UX, motion graphics, video and AI creative production for RentAsst and AIM2C.",
+        "Create brand identities, marketing assets, product animations, AI-generated visuals and cinematic video content.",
+        "Mentor designers, review creative deliverables and maintain visual consistency across brands and channels.",
+        "Partner with development, marketing and business teams; manage delivery from concept and storyboard to final output."
+      ]
+    },
+    {
+      role: "Graphic Designer",
+      period: "06/2022 – 06/2025",
+      company: "ProcessDrive India Pvt. Ltd.",
+      location: "Tirupattur",
+      highlights: [
+        "Designed logos, websites, responsive interfaces, wireframes, prototypes and marketing collateral for internal and client projects.",
+        "Produced explainer videos, product animations, promotional videos and reels using After Effects and DaVinci Resolve.",
+        "Delivered consistent creative assets for product and marketing teams within deadlines."
+      ]
+    }
   ];
 
-  /*const toolsAndTechnologies = [
-    { name: "Adobe Photoshop", icon: "./assets/photoshop.png", category: "Design" },
-    { name: "Adobe Illustrator", icon: "/src/assets/illustrato.png", category: "Design" },
-    { name: "Adobe After Effects", icon: "/src/assets/after-effects.png", category: "Motion" },
-    { name: "Figma", icon: "/src/assets/figma.png", category: "UI/UX" },
-    { name: "DaVinci Resolve", icon: "/src/assets/DaVinci_Resolve.png", category: "Video" },
-    { name: "Canva", icon: "/src/assets/Canva.png", category: "Design" },
-    { name: "Blender", icon: "/src/assets/Blender.png", category: "3D" },
-    { name: "Webflow", icon: "/src/assets/webflow.png", category: "Web" },
-    { name: "Adobe Animate", icon: "/src/assets/adobe-animate.png", category: "Animation" },
-    { name: "Wondershare Filmora", icon: "/src/assets/filmora.png", category: "Video" },
-    { name: "Premiere Pro", icon: "/src/assets/premiere-pro.png", category: "Video" },
-    { name: "InDesign", icon: "/src/assets/indesign.png", category: "Print" }
+  const toolsAndTechnologies = [
+    { name: "Photoshop", icon: photoshopIcon, category: "Design" },
+    { name: "Illustrator", icon: illustratorIcon, category: "Design" },
+    { name: "Figma", icon: figmaIcon, category: "Design" },
+    { name: "Canva", icon: canvaIcon, category: "Design" },
+    { name: "After Effects", icon: afterEffectsIcon, category: "Video & Motion" },
+    { name: "DaVinci Resolve", icon: davinciIcon, category: "Video & Motion" },
+    { name: "Premiere Pro", icon: premiereProIcon, category: "Video & Motion" },
+    { name: "Blender", icon: blenderIcon, category: "Audio & 3D" }
   ];
-*/
+
+  const aiAndAudioTools = [
+    {
+      group: "Generative AI",
+      accent: "text-coral-400 border-coral-400/30 bg-coral-500/10",
+      items: ["Claude", "ChatGPT", "Gemini", "Google Flow", "Google Veo", "Kling AI", "Nano Banana", "Runwayml"]
+    },
+    {
+      group: "Audio & 3D",
+      accent: "text-emerald-400 border-emerald-400/30 bg-emerald-500/10",
+      items: ["ElevenLabs", "HeyGen", "Blender", "Blender MCP", "AI-assisted 3D workflows"]
+    }
+  ];
+
   const handleDownloadResume = () => {
-    //window.open('/Aravindhan_Resume_1.pdf', '_blank');
-    window.open(resumePDF, '_blank');
+    window.open(`${import.meta.env.BASE_URL}Aravindhan_P_Resume.pdf`, '_blank');
   };
 
   return (
@@ -114,7 +128,7 @@ const Journey = () => {
             My Creative <span className="text-coral-400">Journey</span>
           </h2>
           <p className="text-xl text-slate-300 max-w-3xl mx-auto mb-8">
-            From passionate beginner to team leader - a timeline of growth, learning, and creative evolution
+            4.5+ years evolving from Graphic Designer to Lead Designer, AI Visual Creator, and AI Video Editor
           </p>
           
           {/* Resume Download Button */}
@@ -196,70 +210,129 @@ const Journey = () => {
           ))}
         </div>
 
+        {/* Professional Experience Details */}
+        <div className={`grid lg:grid-cols-2 gap-6 mb-16 transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          {experiences.map((exp, index) => (
+            <div
+              key={index}
+              className="bg-slate-800/60 backdrop-blur-sm border border-slate-700 hover:border-coral-400/50 rounded-3xl p-8 transition-colors duration-300"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div>
+                  <div className="flex items-center space-x-2 text-coral-400 mb-1">
+                    <Briefcase className="w-4 h-4" />
+                    <span className="text-sm font-semibold">{exp.period}</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-white">{exp.role}</h3>
+                  <p className="text-slate-300 font-medium">{exp.company}</p>
+                </div>
+                <span className="inline-flex items-center space-x-1 bg-slate-700/70 text-slate-300 px-3 py-1 rounded-full text-sm">
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>{exp.location}</span>
+                </span>
+              </div>
+              <ul className="space-y-2.5 text-slate-300 text-sm leading-relaxed">
+                {exp.highlights.map((item, itemIdx) => (
+                  <li key={itemIdx} className="flex items-start space-x-2.5">
+                    <span className="w-1.5 h-1.5 bg-coral-400 rounded-full mt-2 flex-shrink-0"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {/* Education Bar */}
+        <div className={`bg-slate-800/40 border border-slate-700/80 rounded-2xl p-6 mb-16 flex flex-col sm:flex-row items-center justify-between gap-4 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="flex items-center space-x-4 text-center sm:text-left">
+            <div className="w-12 h-12 bg-purple-500/20 border border-purple-400/30 rounded-xl flex items-center justify-center text-purple-400 flex-shrink-0">
+              <GraduationCap className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-white font-bold text-lg">B.E. – Electronics and Communication Engineering</h4>
+              <p className="text-slate-300 text-sm">Government College of Engineering, Dharmapuri</p>
+            </div>
+          </div>
+          <span className="px-4 py-1.5 bg-slate-700/70 text-slate-200 rounded-full text-sm font-medium whitespace-nowrap">
+            2017 – 2021
+          </span>
+        </div>
+
         {/* Tools & Technologies Section */}
         <div className={`bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700 transition-all duration-1000 delay-800 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <h3 className="text-3xl font-bold text-white mb-8 text-center">
             Tools & <span className="text-coral-400">Technologies</span>
           </h3>
           
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 mb-8">
             {toolsAndTechnologies.map((tool, index) => (
               <div 
                 key={index}
-                className="group relative bg-slate-700/50 hover:bg-slate-600/50 border border-slate-600 hover:border-coral-400/50 rounded-2xl p-6 text-center transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                className="group relative bg-slate-700/50 hover:bg-slate-600/50 border border-slate-600 hover:border-coral-400/50 rounded-2xl p-4 text-center transition-all duration-300 hover:scale-105 hover:shadow-lg"
                 title={tool.name}
               >
                 {/* Tool Icon */}
-                <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                  {tool.icon.startsWith('/') ? (
-                    <img 
-                      src={tool.icon} 
-                      alt={tool.name}
-                      className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-200"
-                    />
-                  ) : (
-                    <span className="text-3xl group-hover:scale-110 transition-transform duration-200">
-                      {tool.icon}
-                    </span>
-                  )}
+                <div className="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+                  <img 
+                    src={tool.icon} 
+                    alt={tool.name}
+                    className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-200"
+                  />
                 </div>
                 
                 {/* Tool Name */}
-                <h4 className="text-slate-300 group-hover:text-coral-400 font-medium text-sm leading-tight transition-colors duration-200">
+                <h4 className="text-slate-300 group-hover:text-coral-400 font-medium text-xs leading-tight transition-colors duration-200">
                   {tool.name}
                 </h4>
                 
                 {/* Category Badge */}
-                <span className="inline-block mt-2 px-2 py-1 bg-slate-600/50 text-slate-400 text-xs rounded-full">
+                <span className="inline-block mt-2 px-2 py-0.5 bg-slate-600/50 text-slate-400 text-[10px] rounded-full">
                   {tool.category}
                 </span>
+              </div>
+            ))}
+          </div>
 
-                {/* Hover Tooltip */}
-                <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-3 py-1 rounded-lg text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
-                  {tool.name}
-                  <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-slate-800"></div>
+          {/* Generative AI & Audio/3D Toolstack */}
+          <div className="grid md:grid-cols-2 gap-6 mb-8">
+            {aiAndAudioTools.map((stack, index) => (
+              <div key={index} className="bg-slate-700/30 border border-slate-600/60 rounded-2xl p-6">
+                <h4 className="text-white font-semibold mb-4 flex items-center space-x-2">
+                  <Sparkles className="w-4 h-4 text-coral-400" />
+                  <span>{stack.group}</span>
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {stack.items.map((item, itemIdx) => (
+                    <span
+                      key={itemIdx}
+                      className={`px-3 py-1.5 rounded-full text-sm font-medium border ${stack.accent}`}
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}
           </div>
 
           {/* Skills Summary */}
-          <div className="mt-8 grid md:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-4 gap-4">
             <div className="text-center p-4 bg-slate-700/30 rounded-xl">
-              <h5 className="text-coral-400 font-semibold mb-2">Design</h5>
-              <p className="text-slate-300 text-sm">Visual Identity, Branding, Print Design</p>
+              <h5 className="text-coral-400 font-semibold mb-2">Design & Product</h5>
+              <p className="text-slate-300 text-sm">Brand Identity, UI/UX, Wireframing, Prototyping, Design Systems, Dashboards</p>
             </div>
             <div className="text-center p-4 bg-slate-700/30 rounded-xl">
-              <h5 className="text-blue-400 font-semibold mb-2">UI/UX</h5>
-              <p className="text-slate-300 text-sm">Web Design, Mobile Apps, Prototyping</p>
+              <h5 className="text-blue-400 font-semibold mb-2">Creative Production</h5>
+              <p className="text-slate-300 text-sm">Motion Graphics, Video Editing, 2D Animation, 3D, Creative Direction</p>
             </div>
             <div className="text-center p-4 bg-slate-700/30 rounded-xl">
-              <h5 className="text-purple-400 font-semibold mb-2">Motion</h5>
-              <p className="text-slate-300 text-sm">Animation, Video Editing, GFX</p>
+              <h5 className="text-purple-400 font-semibold mb-2">AI Workflows</h5>
+              <p className="text-slate-300 text-sm">AI Visual Creation, AI Video Editing, Visual Storytelling, Prompt Engineering</p>
             </div>
             <div className="text-center p-4 bg-slate-700/30 rounded-xl">
               <h5 className="text-emerald-400 font-semibold mb-2">Leadership</h5>
-              <p className="text-slate-300 text-sm">Team Management, Mentoring, Strategy</p>
+              <p className="text-slate-300 text-sm">Team Mentoring, Creative Review, Quality Control, Workflow Management</p>
             </div>
           </div>
         </div>
