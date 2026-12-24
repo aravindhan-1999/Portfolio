@@ -6,6 +6,7 @@ import About from './components/About';
 import Journey from './components/Journey';
 import Expertise from './components/Expertise';
 import Projects from './components/Projects';
+import UiUxShowcase from './components/UiUxShowcase';
 import Gallery from './components/Gallery';
 import Contact from './components/Contact';
 import ProjectDetail from './components/ProjectDetail';
@@ -13,7 +14,7 @@ import ProjectDetail from './components/ProjectDetail';
 function HomePage() {
   useEffect(() => {
     // Update document title
-    document.title = "Aravindhan P - Lead Designer | AI Visual Creator | AI Video Editor";
+    document.title = "Aravindhan P - Motion Graphics Designer | Video Editor | AI Video Editor";
     
     // Add smooth scrolling behavior with offset
     const handleSmoothScroll = (e: Event) => {
@@ -61,9 +62,12 @@ function HomePage() {
       <div id="projects" className="pt-20">
         <Projects />
       </div>
-      {/*<div id="gallery" className="pt-20">
+      <div id="uiux" className="pt-20">
+        <UiUxShowcase />
+      </div>
+      <div id="gallery" className="pt-20">
         <Gallery />
-      </div>*/}
+      </div>
       <div id="contact" className="pt-20">
         <Contact />
       </div>

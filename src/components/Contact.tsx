@@ -25,9 +25,9 @@ const Contact = () => {
   const socialLinks = [
     { 
       icon: <Instagram className="w-5 h-5" />, 
-      label: 'Instagram', 
+      label: 'Instagram (@sharp_art_creations)', 
       color: 'hover:text-pink-400 hover:shadow-pink-400/25',
-      url: 'https://www.instagram.com/aravindhan_19/'
+      url: 'https://www.instagram.com/sharp_art_creations/'
     },
     { 
       icon: <Facebook className="w-5 h-5" />, 
@@ -43,8 +43,14 @@ const Contact = () => {
     },
     { 
       icon: <Youtube className="w-5 h-5" />, 
-      label: 'YouTube', 
+      label: 'YouTube (@KuttyAnimations)', 
       color: 'hover:text-red-400 hover:shadow-red-400/25',
+      url: 'https://www.youtube.com/@KuttyAnimations'
+    },
+    { 
+      icon: <Youtube className="w-5 h-5" />, 
+      label: 'YouTube (@sharpartcreations1908)', 
+      color: 'hover:text-red-500 hover:shadow-red-500/25',
       url: 'https://www.youtube.com/@sharpartcreations1908'
     },
     { 

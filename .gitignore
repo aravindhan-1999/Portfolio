@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Raw portfolio source archive (optimized assets live under src/assets/works and public/works)
+My Works/

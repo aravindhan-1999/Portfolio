@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Palette, Sparkles, Video, Users } from 'lucide-react';
+import { Film, Video, Palette, Users } from 'lucide-react';
 
 const Expertise = () => {
   const [activeExpertise, setActiveExpertise] = useState(0);
@@ -25,39 +25,39 @@ const Expertise = () => {
 
   const expertiseAreas = [
     {
-      icon: <Palette className="w-8 h-8" />,
-      title: "Design & Product",
-      description: "Brand systems, graphic design, and intuitive web, mobile & dashboard experiences",
-      services: ["Brand Identity", "Graphic Design", "UI/UX & Design Systems", "Wireframing & Prototyping", "Responsive Web", "Mobile Apps", "Dashboards", "Event Collateral"],
-      tools: ["Photoshop", "Illustrator", "Figma", "Canva"],
-      projectTypes: ["Brand Systems & Mascots", "Web & Mobile UI", "SaaS Dashboards"],
+      icon: <Film className="w-8 h-8" />,
+      title: "Motion Graphics & 2D",
+      description: "Primary tool: Adobe After Effects — 2D animation, compositing, tracking, rotoscoping & explainers",
+      services: ["2D Animation", "Text & Logo Animation", "Compositing", "Motion Tracking", "Rotoscoping", "Character Animation", "Product Explainers", "Storyboarding"],
+      tools: ["After Effects (Primary)", "Illustrator", "Photoshop"],
+      projectTypes: ["Product Explainers", "Animated Logos & Mascots", "Character Animations"],
       gradient: "from-coral-500 to-coral-600"
     },
     {
-      icon: <Sparkles className="w-8 h-8" />,
-      title: "AI Visual Creation",
-      description: "Combining generative AI with creative direction for brand-consistent visual storytelling",
-      services: ["AI Visual Creation", "Prompt Engineering", "Concept Ideation", "AI-Assisted Illustration", "Campaign Visuals", "Visual Storytelling"],
-      tools: ["Claude", "ChatGPT", "Gemini", "Nano Banana"],
-      projectTypes: ["AI Campaign Assets", "Brand-Consistent Illustrations", "Concept Storyboards"],
-      gradient: "from-blue-500 to-blue-600"
+      icon: <Video className="w-8 h-8" />,
+      title: "Video Editing & AI Video",
+      description: "~10 videos/month (30–60s) blending editorial pacing with Google Flow AI video creation",
+      services: ["Video Editing", "AI Video Editing", "Google Flow Workflows", "Multilingual Launch Films", "Advertisements", "Social Media Reels", "Corporate Videos", "Visual Storytelling"],
+      tools: ["DaVinci Resolve", "Premiere Pro", "Google Flow", "Google Veo", "Kling AI", "RunwayML", "Nano Banana"],
+      projectTypes: ["30–60s Ads & Reels", "Launch Films", "AI-Assisted Campaigns"],
+      gradient: "from-purple-500 to-purple-600"
     },
     {
-      icon: <Video className="w-8 h-8" />,
-      title: "AI Video & Motion",
-      description: "Cinematic video editing, motion graphics, 2D animation and multilingual launch films",
-      services: ["AI Video Editing", "Motion Graphics", "Video Editing", "2D Animation", "Explainer Videos", "Product Animations", "Multilingual Launch Films", "Promotional Reels"],
-      tools: ["After Effects", "DaVinci Resolve", "Premiere Pro", "Google Flow", "Google Veo", "Kling AI", "Runwayml"],
-      projectTypes: ["Launch Films", "Product Animations", "Cinematic AI Video"],
-      gradient: "from-purple-500 to-purple-600"
+      icon: <Palette className="w-8 h-8" />,
+      title: "Design & Product",
+      description: "Graphic design, brand identities, UI/UX, responsive web, mobile apps and SaaS dashboards",
+      services: ["Graphic Design", "Brand Identity", "UI/UX Design", "Wireframing & Prototyping", "Design Systems", "Responsive Web", "Mobile Apps", "Dashboards"],
+      tools: ["Photoshop", "Illustrator", "Figma", "Canva"],
+      projectTypes: ["Brand Systems & Mascots", "Web & Mobile UI", "SaaS Dashboards"],
+      gradient: "from-blue-500 to-blue-600"
     },
     {
       icon: <Users className="w-8 h-8" />,
       title: "Audio, 3D & Leadership",
-      description: "3D & voice/avatar workflows paired with mentoring, creative review and delivery ownership",
-      services: ["3D & AI-Assisted 3D", "Voice & Avatar Production", "Team Mentoring", "Creative Review", "Quality Control", "Workflow Management", "Requirement Analysis", "Project Coordination"],
-      tools: ["ElevenLabs", "HeyGen", "Blender", "Blender MCP"],
-      projectTypes: ["3D Visuals & Assets", "AI Voice/Avatar Content", "Cross-Team Delivery"],
+      description: "Claude-assisted Adobe setup, Blender MCP & audio workflows paired with team mentoring",
+      services: ["Claude Adobe Setup", "Prompt Engineering", "3D & AI-Assisted 3D", "Voice & Avatar Content", "Team Mentoring", "Creative Review", "Quality Control", "Workflow Management"],
+      tools: ["Claude", "ChatGPT", "Gemini", "ElevenLabs", "HeyGen", "Blender", "Blender MCP"],
+      projectTypes: ["AI-Assisted 3D Scenes", "Voice/Avatar Videos", "Concept-to-Delivery Lead"],
       gradient: "from-emerald-500 to-emerald-600"
     }
   ];
@@ -70,7 +70,7 @@ const Expertise = () => {
             My <span className="text-coral-400">Expertise</span>
           </h2>
           <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-            Multidisciplinary skills uniting graphic design, UI/UX, motion, video, generative AI, and creative leadership
+            Motion-first expertise built around Adobe After Effects, video editing, Google Flow AI creation, design systems, and team leadership
           </p>
         </div>
 

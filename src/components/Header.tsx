@@ -62,7 +62,8 @@ const Header = () => {
     { label: 'Journey', id: 'journey' },
     { label: 'Expertise', id: 'expertise' },
     { label: 'Projects', id: 'projects' },
-    //{ label: 'Gallery', id: 'gallery' },
+    { label: 'UI/UX', id: 'uiux' },
+    { label: 'Works', id: 'gallery' },
     { label: 'Contact', id: 'contact' }
   ];
 
@@ -93,7 +94,7 @@ const Header = () => {
                     Aravindhan P
                   </h1>
                   <p className="text-sm text-slate-300">
-                    Lead Designer · AI Visual Creator
+                    Motion Graphics · Video Editor
                   </p>
                 </div>
               </div>

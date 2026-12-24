@@ -34,28 +34,28 @@ const Journey = () => {
     {
       year: "2022",
       title: "Graphic Designer",
-      description: "Joined ProcessDrive India (Tirupattur), designing logos, websites, responsive interfaces, wireframes, prototypes and marketing collateral",
+      description: "Joined ProcessDrive India (Tirupattur), building motion graphics, animated storytelling elements, and promotional assets for internal and client projects",
       icon: <Zap className="w-6 h-6" />,
       gradient: "from-blue-500 to-blue-600"
     },
     {
       year: "2023–24", 
-      title: "UI/UX & Motion Production",
-      description: "Produced explainer videos, product animations, promotional videos and reels with After Effects and DaVinci Resolve for internal and client brands",
+      title: "Motion & Video Growth",
+      description: "Produced explainer videos, product animations, and social media reels with Adobe After Effects as primary tool alongside DaVinci Resolve",
       icon: <Users className="w-6 h-6" />,
       gradient: "from-purple-500 to-purple-600"
     },
     {
       year: "2025",
       title: "Promoted to Lead Designer",
-      description: "Leading branding, UI/UX, motion, video and AI creative production for RentAsst and AIM2C at ProcessDrive India (Hosur). Extra Mile Award 2025",
+      description: "Leading motion graphics and video delivery for RentAsst and AIM2C in Hosur (~10 videos/mo, 30–60s). Recognized with Extra Mile Award 2025",
       icon: <Crown className="w-6 h-6" />,
       gradient: "from-emerald-500 to-emerald-600"
     },
     {
       year: "2026",
-      title: "AI Visual & Video Lead",
-      description: "Blending generative AI with traditional production across campaigns and launch films. Awarded Creative All-Rounder Award (Dec 2026)",
+      title: "AI Video & Certified Lead",
+      description: "Google Flow AI video + Claude-assisted Adobe workflows. Anthropic Claude Certified Associate (Oct 2026) & Creative All-Rounder Award (Dec 2026)",
       icon: <Sparkles className="w-6 h-6" />,
       gradient: "from-yellow-500 to-yellow-600",
       isHighlight: true
@@ -69,10 +69,12 @@ const Journey = () => {
       company: "ProcessDrive India Pvt. Ltd.",
       location: "Hosur",
       highlights: [
-        "Lead design execution across branding, UI/UX, motion graphics, video and AI creative production for RentAsst and AIM2C.",
-        "Create brand identities, marketing assets, product animations, AI-generated visuals and cinematic video content.",
-        "Mentor designers, review creative deliverables and maintain visual consistency across brands and channels.",
-        "Partner with development, marketing and business teams; manage delivery from concept and storyboard to final output."
+        "Lead motion graphics and video delivery for RentAsst and AIM2C, creating promotional videos, product animations and animated brand content.",
+        "Create product explainers, advertisements, social media reels, corporate videos, launch films and character animations, primarily using Adobe After Effects.",
+        "Produce approximately 10 videos per month, typically 30–60 seconds long, translating requirements into creative concepts, storyboards and final video deliverables.",
+        "Use Google Flow for AI-assisted video creation and Claude to help configure Adobe tools within creative production workflows.",
+        "Mentor designers and review motion, video and design deliverables for visual quality, storytelling and brand consistency.",
+        "Collaborate with marketing, development and business teams on creative requirements and end-to-end production from concept and storyboard to final delivery."
       ]
     },
     {
@@ -81,9 +83,9 @@ const Journey = () => {
       company: "ProcessDrive India Pvt. Ltd.",
       location: "Tirupattur",
       highlights: [
-        "Designed logos, websites, responsive interfaces, wireframes, prototypes and marketing collateral for internal and client projects.",
-        "Produced explainer videos, product animations, promotional videos and reels using After Effects and DaVinci Resolve.",
-        "Delivered consistent creative assets for product and marketing teams within deadlines."
+        "Created motion graphics, animated storytelling elements and promotional content for internal and client-facing projects.",
+        "Produced explainer videos, product animations and social media reels, using Adobe After Effects as the primary tool alongside DaVinci Resolve.",
+        "Supported product and marketing teams with consistent video and motion assets delivered within deadlines."
       ]
     }
   ];
@@ -103,7 +105,7 @@ const Journey = () => {
     {
       group: "Generative AI",
       accent: "text-coral-400 border-coral-400/30 bg-coral-500/10",
-      items: ["Claude", "ChatGPT", "Gemini", "Google Flow", "Google Veo", "Kling AI", "Nano Banana", "Runwayml"]
+      items: ["Claude", "ChatGPT", "Gemini", "Google Flow", "Google Veo", "Kling AI", "Nano Banana", "RunwayML"]
     },
     {
       group: "Audio & 3D",
@@ -124,7 +126,7 @@ const Journey = () => {
             My Creative <span className="text-coral-400">Journey</span>
           </h2>
           <p className="text-xl text-slate-300 max-w-3xl mx-auto mb-8">
-            4.5+ years evolving from Graphic Designer to Lead Designer, AI Visual Creator, and AI Video Editor
+            3.5 years in motion graphics &amp; video within a 4.5+ year design career — powered by Adobe After Effects, DaVinci Resolve, and AI video workflows
           </p>
           
           {/* Resume Download Button */}
@@ -244,9 +246,12 @@ const Journey = () => {
 
         {/* Tools & Technologies Section */}
         <div className={`bg-slate-800/50 backdrop-blur-sm rounded-3xl p-8 border border-slate-700 transition-all duration-1000 delay-800 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h3 className="text-3xl font-bold text-white mb-8 text-center">
-            Tools & <span className="text-coral-400">Technologies</span>
+          <h3 className="text-3xl font-bold text-white mb-3 text-center">
+            Tools &amp; <span className="text-coral-400">Technologies</span>
           </h3>
+          <p className="text-center text-slate-400 text-sm mb-8">
+            Primary Tool: <span className="text-coral-400 font-semibold">Adobe After Effects</span> — supported by design, video, generative AI, audio &amp; 3D workflows
+          </p>
           
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 mb-8">
             {toolsAndTechnologies.map((tool, index) => (

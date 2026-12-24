@@ -8,12 +8,12 @@ const Hero = () => {
   const [isVisible, setIsVisible] = useState(false);
   
   const workShowcase = [
-    "AI Visual Creation",
-    "AI Video Editing",
-    "Brand Identity Design",
-    "UI/UX & Design Systems",
-    "Motion Graphics & 3D",
-    "Creative Team Leadership"
+    "2D Motion Graphics & After Effects",
+    "Product Explainers & Launch Films",
+    "AI Video Creation (Google Flow)",
+    "Text, Logo & Character Animation",
+    "Compositing, Tracking & Rotoscoping",
+    "Video Editing & Color Grading"
   ];
 
   useEffect(() => {
@@ -81,10 +81,10 @@ const Hero = () => {
           </h1>
 
           <p className="text-xl md:text-2xl text-slate-300 mb-3 max-w-3xl mx-auto leading-relaxed font-medium">
-            Lead Designer <span className="text-coral-400">|</span> AI Visual Creator <span className="text-coral-400">|</span> AI Video Editor
+            Motion Graphics Designer <span className="text-coral-400">|</span> Video Editor <span className="text-coral-400">|</span> AI Video Editor
           </p>
           <p className="text-base md:text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
-            4.5+ years crafting brand identities, digital experiences, motion graphics, and AI-powered visual stories.
+            3.5 years in motion graphics &amp; video within a 4.5+ year design career — crafting explainers, ads, reels, and launch films with Adobe After Effects &amp; Google Flow.
           </p>
         </div>
 
