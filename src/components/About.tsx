@@ -89,7 +89,7 @@ const About = () => {
               Motion graphics and video professional with <span className="text-white font-semibold">3.5 years of relevant experience</span> within a <span className="text-white font-semibold">4.5+ year design career</span>. Using <span className="text-white font-semibold">Adobe After Effects</span> as my primary tool, I handle 2D animation, text &amp; logo animation, compositing, motion tracking, and rotoscoping.
             </p>
             <p>
-              I produce approximately <span className="text-white font-semibold">10 videos per month</span> (typically 30–60 seconds long) across product explainers, ads, reels, and launch content—combining storyboarding and visual storytelling with Google Flow-based AI video creation and Claude-assisted Adobe tool configuration.
+              I produce <span className="text-white font-semibold">10+ videos per month</span> (typically 30–60 seconds long) across product explainers, ads, reels, and launch content—combining storyboarding and visual storytelling with Google Flow-based AI video creation and Claude-assisted Adobe tool configuration.
             </p>
           </div>
 
@@ -106,7 +106,7 @@ const About = () => {
               <div className="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400 mx-auto mb-3">
                 <Film className="w-5 h-5" />
               </div>
-              <p className="text-2xl font-bold text-white">~10 / Month</p>
+              <p className="text-2xl font-bold text-white">10+ / Month</p>
               <p className="text-sm text-slate-400 mt-1">30–60s Videos Produced</p>
             </div>
             <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">

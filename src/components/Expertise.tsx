@@ -36,7 +36,7 @@ const Expertise = () => {
     {
       icon: <Video className="w-8 h-8" />,
       title: "Video Editing & AI Video",
-      description: "~10 videos/month (30–60s) blending editorial pacing with Google Flow AI video creation",
+      description: "10+ videos/month (30–60s) blending editorial pacing with Google Flow AI video creation",
       services: ["Video Editing", "AI Video Editing", "Google Flow Workflows", "Multilingual Launch Films", "Advertisements", "Social Media Reels", "Corporate Videos", "Visual Storytelling"],
       tools: ["DaVinci Resolve", "Premiere Pro", "Google Flow", "Google Veo", "Kling AI", "RunwayML", "Nano Banana"],
       projectTypes: ["30–60s Ads & Reels", "Launch Films", "AI-Assisted Campaigns"],

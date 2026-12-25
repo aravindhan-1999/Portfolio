@@ -48,7 +48,7 @@ const Journey = () => {
     {
       year: "2025",
       title: "Promoted to Lead Designer",
-      description: "Leading motion graphics and video delivery for RentAsst and AIM2C in Hosur (~10 videos/mo, 30–60s). Recognized with Extra Mile Award 2025",
+      description: "Leading motion graphics and video delivery for RentAsst and AIM2C in Hosur (10+ videos/mo, 30–60s). Recognized with Extra Mile Award 2025",
       icon: <Crown className="w-6 h-6" />,
       gradient: "from-emerald-500 to-emerald-600"
     },
@@ -71,7 +71,7 @@ const Journey = () => {
       highlights: [
         "Lead motion graphics and video delivery for RentAsst and AIM2C, creating promotional videos, product animations and animated brand content.",
         "Create product explainers, advertisements, social media reels, corporate videos, launch films and character animations, primarily using Adobe After Effects.",
-        "Produce approximately 10 videos per month, typically 30–60 seconds long, translating requirements into creative concepts, storyboards and final video deliverables.",
+        "Produce 10+ videos per month, typically 30–60 seconds long, translating requirements into creative concepts, storyboards and final video deliverables.",
         "Use Google Flow for AI-assisted video creation and Claude to help configure Adobe tools within creative production workflows.",
         "Mentor designers and review motion, video and design deliverables for visual quality, storytelling and brand consistency.",
         "Collaborate with marketing, development and business teams on creative requirements and end-to-end production from concept and storyboard to final delivery."
