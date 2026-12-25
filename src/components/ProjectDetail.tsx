@@ -32,13 +32,13 @@ const CASE_STUDIES: Record<string, CaseStudyMeta> = {
     title: 'Smart Rental Platform',
     subtitle: 'RentAsst · Motion, AI Video, Brand & UI/UX',
     description:
-      'Complete brand identity, web & mobile product UI, explainer films, NFC promo reels, award film, and AI mascot video production built exclusively for RentAsst.',
+      'Complete brand identity, web & mobile product UI, explainer films, KPI promo reels, and AI mascot video production built exclusively for RentAsst.',
     category: 'Lead Project · Full Brand & Video',
     heroImage: 'works/ai/mascot-mobile.webp',
     heroVideo: 'works/ai/mascot-mobile.mp4',
     gradient: 'from-coral-500 to-coral-600',
     overview:
-      'Led end-to-end design, motion graphics, and AI-powered video production for RentAsst—covering brand systems, 3D mascot storytelling, multilingual launch films, exhibition assets, website UI, and a 6-screen mobile rental workflow.',
+      'Led end-to-end design, motion graphics, and AI-powered video production for RentAsst—covering brand systems, 3D mascot storytelling, multilingual launch films, exhibition flyers, website UI, and core mobile rental workflows.',
     challenge:
       'Build a memorable, trustworthy SaaS brand and consistent multi-channel video presence appealing to event, camera, bridal, and equipment rental businesses.',
     solution:
@@ -46,12 +46,12 @@ const CASE_STUDIES: Record<string, CaseStudyMeta> = {
     deliverables: [
       'Logo Design & Brand Identity Sheet',
       'Website UI (Home & Industries)',
-      '6 Core Mobile App Screens (Dashboard → Invoice)',
+      'Core Mobile App Screens (Dashboard → Receive)',
       'Multilingual SaaS Explainer Film',
       'Neon Logo Reveal Animation',
-      'Smart NFC Card & KPI Promo Reels',
+      'KPI & Product Promo Reels',
       'AI Mascot Product & Earth Launch Films',
-      'DigitAll Awards 2026 & Medicall Delhi Event Reels',
+      'Product Brochure Flyer & Campaign Assets',
     ],
     tools: ['After Effects', 'DaVinci Resolve', 'Premiere Pro', 'Google Flow', 'Google Veo', 'Kling AI', 'RunwayML', 'Figma', 'Illustrator', 'Photoshop'],
     highlights: {
@@ -65,7 +65,6 @@ const CASE_STUDIES: Record<string, CaseStudyMeta> = {
       { title: 'App — Create Rent Flow', categoryLabel: 'Mobile UI', description: 'Order creation, dates, and branch selection.', image: 'works/ui/rentasst-app-3.webp', tools: ['Figma'] },
       { title: 'App — Rentout Orders', categoryLabel: 'Mobile UI', description: 'Active rental orders & payment status cards.', image: 'works/ui/rentasst-app-4.webp', tools: ['Figma'] },
       { title: 'App — Receive Assets', categoryLabel: 'Mobile UI', description: 'Return inspection & quantity verification UI.', image: 'works/ui/rentasst-app-5.webp', tools: ['Figma'] },
-      { title: 'App — Create Invoice', categoryLabel: 'Mobile UI', description: 'Automated billing and GST invoice screen.', image: 'works/ui/rentasst-app-6.webp', tools: ['Figma'] },
     ],
   },
   aim2c: {
@@ -174,7 +173,7 @@ const CASE_STUDIES: Record<string, CaseStudyMeta> = {
     title: 'Ticketing & Support System',
     subtitle: 'SYFol · Explainer Animation & Vector Art',
     description:
-      '100% authentic SYFol creative assets: recreated ticketing explainer film, orbital folder-hub network illustration, and stylized UI vector artwork.',
+      '100% authentic SYFol creative assets: recreated ticketing explainer film, 4-step workflow board, and stylized UI vector artwork.',
     category: 'Brand Revival & Explainer',
     heroImage: 'works/motion/syfol-explainer.webp',
     heroVideo: 'works/motion/syfol-explainer.mp4',
@@ -184,10 +183,9 @@ const CASE_STUDIES: Record<string, CaseStudyMeta> = {
     challenge:
       'Communicate multi-step folder and ticket routing clearly without overwhelming users with dense text.',
     solution:
-      'Illustrated modular orbital diagrams and animated step-by-step ticket flows directly in After Effects and Illustrator.',
+      'Illustrated structured 4-step workflow boards and animated ticket routing sequences directly in After Effects and Illustrator.',
     deliverables: [
       'SYFol Ticketing Explainer Video Recreation',
-      'Orbital Folder-Hub Network Vector Artwork',
       'Stylized Ticketing Table UI Vector',
       '4-Step Outlook & SYFol Ticketing Workflow Board',
     ],
@@ -296,7 +294,7 @@ const CASE_STUDIES: Record<string, CaseStudyMeta> = {
       'QDD Solar Power & IT/Security Brochures',
       'The Dreamer Studio Editorial Website UI',
       'Iyarkai Oil Mobile App UI (3 Screens)',
-      'BNI Event Promotional Video Edit',
+      'Precision Vector Cars & Brand Mascots',
       'Magic Bliss Workshop Poster',
       'Orange Splash Commercial Product Poster',
       'The Cholas, KillerBeez, Eagle & Kathadi Vectors',

@@ -29,7 +29,7 @@ const UI_UX_PROJECTS: UiUxProjectBoard[] = [
     title: 'RentAsst — Web Platform & Mobile App',
     tagline: 'End-to-End SaaS Product Design',
     description:
-      'Complete rental management design system spanning full-length marketing web pages (Home & Industries) and a 6-screen mobile workflow from dashboard analytics through return inspection and invoicing.',
+      'Complete rental management design system spanning full-length marketing web pages (Home & Industries) and core mobile workflow screens from dashboard analytics through return inspection.',
     accentGradient: 'from-coral-500 to-pink-600',
     boardBg: 'from-[#2a1530] via-[#1c1b36] to-[#111827]',
     tools: ['Figma', 'Photoshop', 'Illustrator'],
@@ -84,13 +84,6 @@ const UI_UX_PROJECTS: UiUxProjectBoard[] = [
         image: 'works/ui/rentasst-app-5.webp',
         kind: 'mobile',
         description: 'Return inspection flow tracking accepted, returned, and damaged quantities.',
-      },
-      {
-        title: 'Mobile App — 06 Create Invoice',
-        label: 'Invoice',
-        image: 'works/ui/rentasst-app-6.webp',
-        kind: 'mobile',
-        description: 'Itemized GST invoice summary ready for instant download or share.',
       },
     ],
   },
@@ -582,8 +575,8 @@ const UiUxShowcase = () => {
               </div>
               <div
                 className={`grid gap-5 ${
-                  mobileScreens.length >= 6
-                    ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'
+                  mobileScreens.length >= 5
+                    ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5'
                     : 'grid-cols-2 sm:grid-cols-3 max-w-4xl'
                 }`}
               >

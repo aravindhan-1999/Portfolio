@@ -24,7 +24,7 @@ const FEATURED_PROJECTS: FeaturedProjectConfig[] = [
     title: 'Smart Rental Platform',
     subtitle: 'RentAsst · Motion, AI Video, Brand & UI/UX',
     description:
-      'Led motion graphics, AI mascot launch films, product explainers, NFC promo reels, award film, brand identity sheet, SaaS website UI, and 6-screen mobile app design—strictly curated from RentAsst deliverables.',
+      'Led motion graphics, AI mascot launch films, product explainers, KPI promo reels, brand identity sheet, SaaS website UI, and mobile app screens—strictly curated from RentAsst deliverables.',
     category: 'Lead Project · Full Brand & Video',
     heroImage: 'works/ai/mascot-mobile.webp',
     heroVideo: 'works/ai/mascot-mobile.mp4',
@@ -72,7 +72,7 @@ const FEATURED_PROJECTS: FeaturedProjectConfig[] = [
     title: 'Ticketing & Support System',
     subtitle: 'SYFol · Explainer Animation & Vector Art',
     description:
-      'Dedicated SYFol deliverables including the recreated workflow explainer film, orbital folder-hub network illustration, and stylized ticketing UI vector artwork.',
+      'Dedicated SYFol deliverables including the recreated workflow explainer film, stylized ticketing UI vector artwork, and 4-step workflow board.',
     category: 'Brand Revival & Explainer',
     heroImage: 'works/motion/syfol-explainer.webp',
     heroVideo: 'works/motion/syfol-explainer.mp4',
@@ -118,7 +118,7 @@ const FEATURED_PROJECTS: FeaturedProjectConfig[] = [
     title: 'External Clients & Print',
     subtitle: 'Multi-Brand UI, Print, Mascots & Vector Art',
     description:
-      'Deliverables across external client brands: QDD solar & security brochures, The Dreamer Studio website, Iyarkai Oil mobile app, BNI event edit, Magic Bliss poster, The Cholas, KillerBeez, Eagle, and Kathadi.',
+      'Deliverables across external client brands: QDD solar & security brochures, The Dreamer Studio website, Iyarkai Oil web ERP & mobile app, Magic Bliss poster, Precision Vector Cars, The Cholas, KillerBeez, Eagle, and Kathadi.',
     category: 'Multi-Client Portfolio',
     heroImage: 'works/print/qdd-solar-brochure.webp',
     gradient: 'from-indigo-500 to-indigo-600',
