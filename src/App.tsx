@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Showreel from './components/Showreel';
 import About from './components/About';
 import Journey from './components/Journey';
 import Expertise from './components/Expertise';
@@ -49,6 +50,9 @@ function HomePage() {
       <Header />
       <div id="hero" className="pt-20">
         <Hero />
+      </div>
+      <div id="showreel-wrap">
+        <Showreel />
       </div>
       <div id="about" className="pt-20">
         <About />

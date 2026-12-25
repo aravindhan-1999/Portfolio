@@ -576,29 +576,27 @@ const ProjectDetail = () => {
               <button
                 key={index}
                 onClick={() => setLightboxIndex(index)}
-                className="group text-left bg-slate-800/70 border border-slate-700 hover:border-coral-400/70 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-lg"
+                aria-label={item.title}
+                className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/70 hover:border-coral-400/80 shadow-lg transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-coral-400"
               >
-                <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
-                  <img
-                    src={assetUrl(item.image)}
-                    alt={item.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/70 text-white border border-white/10">
-                    {item.categoryLabel}
-                  </span>
-                  <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 group-hover:bg-coral-500 text-white flex items-center justify-center transition-colors">
-                    {item.video ? <Play className="w-3.5 h-3.5 ml-0.5" /> : <Expand className="w-3.5 h-3.5" />}
-                  </div>
-                </div>
-                <div className="p-4">
-                  <h3 className="text-white font-semibold text-sm group-hover:text-coral-400 transition-colors">
+                <img
+                  src={assetUrl(item.image)}
+                  alt={item.title}
+                  loading="lazy"
+                  className={`w-full h-full object-cover ${
+                    item.scrollable ? 'object-top' : 'object-center'
+                  } group-hover:scale-105 transition-transform duration-500`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
+                  <h3 className="text-white font-semibold text-sm sm:text-base leading-snug translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                     {item.title}
                   </h3>
-                  <p className="text-slate-400 text-xs mt-1 line-clamp-2">{item.description}</p>
                 </div>
+                {item.video && (
+                  <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 group-hover:bg-coral-500/90 text-white backdrop-blur-sm flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                    <Play className="w-4 h-4 ml-0.5" />
+                  </div>
+                )}
               </button>
             ))}
           </div>

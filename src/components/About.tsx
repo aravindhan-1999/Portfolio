@@ -94,20 +94,13 @@ const About = () => {
           </div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto mt-10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto mt-10">
             <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
               <div className="w-10 h-10 bg-coral-500/20 rounded-xl flex items-center justify-center text-coral-400 mx-auto mb-3">
                 <Film className="w-5 h-5" />
               </div>
               <p className="text-2xl font-bold text-white">3.5 / 4.5+ Yrs</p>
               <p className="text-sm text-slate-400 mt-1">Motion &amp; Video / Design Career</p>
-            </div>
-            <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
-              <div className="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400 mx-auto mb-3">
-                <Film className="w-5 h-5" />
-              </div>
-              <p className="text-2xl font-bold text-white">10+ / Month</p>
-              <p className="text-sm text-slate-400 mt-1">30–60s Videos Produced</p>
             </div>
             <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
               <div className="w-10 h-10 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mx-auto mb-3">

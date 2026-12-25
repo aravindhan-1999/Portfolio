@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Expand, Sparkles, Youtube, Instagram } from 'lucide-react';
+import { Play, Sparkles, Youtube, Instagram } from 'lucide-react';
 import {
   SHOWCASE_WORKS,
   LOGO_SHEETS,
@@ -59,8 +59,8 @@ const Gallery = () => {
   const logoLightboxItems: LightboxItem[] = LOGO_SHEETS.map((logo) => ({
     title: logo.name,
     subtitle: logo.sector,
-    categoryLabel: 'Brand Identity System',
-    description: `Complete visual identity presentation featuring logo construction grid, color palette, typography pairing, and application lockups.`,
+    categoryLabel: 'Brand Identity',
+    description: 'Logo construction grid, color system, typography pairing, and application lockups.',
     image: logo.image,
     tools: ['Illustrator', 'Photoshop'],
   }));
@@ -76,13 +76,13 @@ const Gallery = () => {
         >
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-coral-500/15 border border-coral-400/30 text-coral-400 text-xs font-semibold uppercase tracking-wider mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Curated Archive</span>
+            <span>Selected Work</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">
-            Selected <span className="text-coral-400">Works</span>
+            Creative <span className="text-coral-400">Archive</span>
           </h2>
-          <p className="text-lg text-slate-300 max-w-3xl mx-auto">
-            Motion graphics, video editing &amp; VFX, 2D character animation, AI video, 3D &amp; Blender MCP, UI/UX, brand systems, and print design. Click any piece to inspect or play.
+          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+            Hover any visual for its title — click to open full details, audio playback, or scrollable UI pages.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-6">
             <a
@@ -92,7 +92,7 @@ const Gallery = () => {
               className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-slate-900/80 hover:bg-red-500/20 border border-slate-700 hover:border-red-400/50 text-slate-200 text-sm font-medium transition-colors"
             >
               <Youtube className="w-4 h-4 text-red-400" />
-              <span>YouTube · @KuttyAnimations</span>
+              <span>@KuttyAnimations</span>
             </a>
             <a
               href={SOCIAL_LINKS.instagramSharp}
@@ -101,12 +101,12 @@ const Gallery = () => {
               className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-slate-900/80 hover:bg-pink-500/20 border border-slate-700 hover:border-pink-400/50 text-slate-200 text-sm font-medium transition-colors"
             >
               <Instagram className="w-4 h-4 text-pink-400" />
-              <span>Instagram · @sharp_art_creations</span>
+              <span>@sharp_art_creations</span>
             </a>
           </div>
         </div>
 
-        {/* Category Filters */}
+        {/* Category Filters (exact 9 showreel categories) */}
         <div
           className={`flex flex-wrap justify-center gap-2.5 mb-12 transition-all duration-1000 delay-200 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
@@ -146,92 +146,54 @@ const Gallery = () => {
           })}
         </div>
 
-        {/* Main Works Grid */}
+        {/* Minimal Visual-First Cards — Title ONLY on Hover */}
         {!showLogosOnly && filteredItems.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-16">
             {filteredItems.map((item, idx) => (
               <button
                 key={item.id}
                 onClick={() => setWorkLightboxIdx(idx)}
-                className="group text-left bg-slate-900/70 border border-slate-700/80 hover:border-coral-400/70 rounded-2xl overflow-hidden shadow-lg hover:shadow-coral-500/10 transition-all duration-300 hover:-translate-y-1 flex flex-col"
+                aria-label={item.title}
+                className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/60 hover:border-coral-400/80 shadow-lg transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-coral-400"
               >
-                <div className="relative aspect-[4/3] bg-slate-950 overflow-hidden">
-                  <img
-                    src={assetUrl(item.image)}
-                    alt={item.title}
-                    loading="lazy"
-                    className={`w-full h-full object-cover ${
-                      item.scrollable
-                        ? 'object-top'
-                        : item.aspect === 'portrait' || item.category === 'character'
-                          ? 'object-center'
-                          : 'object-top'
-                    } group-hover:scale-105 transition-transform duration-500`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
+                <img
+                  src={assetUrl(item.image)}
+                  alt={item.title}
+                  loading="lazy"
+                  className={`w-full h-full object-cover ${
+                    item.scrollable
+                      ? 'object-top'
+                      : item.aspect === 'portrait' || item.category === 'character'
+                        ? 'object-center'
+                        : 'object-top'
+                  } group-hover:scale-105 transition-transform duration-500`}
+                />
 
-                  {/* Category Pill */}
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900/80 backdrop-blur-sm text-slate-100 border border-white/10">
-                    {item.categoryLabel}
-                  </span>
-
-                  {/* Video / Expand Indicator */}
-                  <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 group-hover:bg-coral-500 text-white backdrop-blur-sm flex items-center justify-center transition-colors">
-                    {item.mediaType === 'video' ? (
-                      <Play className="w-3.5 h-3.5 ml-0.5" />
-                    ) : (
-                      <Expand className="w-3.5 h-3.5" />
-                    )}
-                  </div>
-
-                  {item.mediaType === 'video' && (
-                    <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-coral-500/90 text-white text-[10px] font-bold uppercase tracking-wider">
-                      {item.video ? (item.silent ? 'HD · 3D' : 'HD · Audio') : 'Video Still'}
-                    </span>
-                  )}
-                  {item.scrollable && (
-                    <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-blue-600/90 text-white text-[10px] font-bold uppercase tracking-wider">
-                      Full Page
-                    </span>
-                  )}
-                </div>
-
-                <div className="p-4 flex-1 flex flex-col">
-                  <h3 className="text-white font-bold text-sm leading-snug group-hover:text-coral-400 transition-colors">
+                {/* Minimal hover scrim showing ONLY the project title */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
+                  <h3 className="text-white font-semibold text-sm sm:text-base leading-snug translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                     {item.title}
                   </h3>
-                  <p className="text-slate-400 text-xs mt-1 line-clamp-1">{item.subtitle}</p>
-                  <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-slate-800/80">
-                    {item.tools.slice(0, 3).map((tool, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700/70"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
                 </div>
+
+                {/* Subtle play icon only for videos (no text clutter) */}
+                {item.mediaType === 'video' && (
+                  <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 group-hover:bg-coral-500/90 text-white backdrop-blur-sm flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                    <Play className="w-4 h-4 ml-0.5" />
+                  </div>
+                )}
               </button>
             ))}
           </div>
         )}
 
-        {/* Brand Identity & Logo Systems Grid */}
+        {/* Brand Identity & Logo Systems — Minimal Hover-Title Cards */}
         {showLogoStrip && (
           <div className={showLogosOnly ? '' : 'pt-12 border-t border-slate-700/70'}>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <h3 className="text-2xl md:text-3xl font-bold text-white">
-                  Brand Identity &amp; <span className="text-coral-400">Logo Systems</span>
-                </h3>
-                <p className="text-slate-400 text-sm mt-1">
-                  12 complete brand sheets featuring construction grids, typography, color systems, and lockups.
-                </p>
-              </div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Click any sheet to enlarge
-              </span>
+            <div className="mb-8">
+              <h3 className="text-2xl md:text-3xl font-bold text-white">
+                Brand <span className="text-coral-400">Identity</span>
+              </h3>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
@@ -239,21 +201,19 @@ const Gallery = () => {
                 <button
                   key={logo.id}
                   onClick={() => setLogoLightboxIdx(idx)}
-                  className="group text-left bg-slate-900/70 border border-slate-700/80 hover:border-coral-400/70 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-md"
+                  aria-label={logo.name}
+                  className="group relative aspect-square w-full rounded-2xl overflow-hidden bg-white border border-slate-700/60 hover:border-coral-400/80 shadow-md transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-coral-400"
                 >
-                  <div className="aspect-square bg-white overflow-hidden">
-                    <img
-                      src={assetUrl(logo.image)}
-                      alt={`${logo.name} Brand Identity Sheet`}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-3.5">
-                    <h4 className="text-white font-semibold text-sm group-hover:text-coral-400 transition-colors truncate">
+                  <img
+                    src={assetUrl(logo.image)}
+                    alt={logo.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
+                    <h4 className="text-white font-semibold text-sm sm:text-base leading-snug translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                       {logo.name}
                     </h4>
-                    <p className="text-slate-400 text-xs mt-0.5 truncate">{logo.sector}</p>
                   </div>
                 </button>
               ))}
@@ -262,7 +222,6 @@ const Gallery = () => {
         )}
       </div>
 
-      {/* Lightbox for Showcase Works */}
       <LightboxModal
         items={workLightboxItems}
         activeIndex={workLightboxIdx}
@@ -270,7 +229,6 @@ const Gallery = () => {
         onNavigate={(idx) => setWorkLightboxIdx(idx)}
       />
 
-      {/* Lightbox for Logo Identity Sheets */}
       <LightboxModal
         items={logoLightboxItems}
         activeIndex={logoLightboxIdx}
