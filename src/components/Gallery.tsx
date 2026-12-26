@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Sparkles, Youtube, Instagram } from 'lucide-react';
+import { Play, Sparkles, Youtube, Instagram, ChevronDown, ChevronUp } from 'lucide-react';
 import {
   SHOWCASE_WORKS,
   LOGO_SHEETS,
@@ -10,12 +10,33 @@ import {
 } from '../data/portfolioData';
 import LightboxModal, { LightboxItem } from './LightboxModal';
 
+const getGridCols = (width: number) => {
+  if (width >= 1280) return { works: 4, logos: 4 }; // xl
+  if (width >= 1024) return { works: 3, logos: 4 }; // lg
+  if (width >= 768) return { works: 2, logos: 3 };  // md
+  if (width >= 640) return { works: 2, logos: 2 };  // sm
+  return { works: 1, logos: 2 };                    // mobile
+};
+
 const Gallery = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeFilter, setActiveFilter] = useState<WorkCategory>('all');
+  const [worksExpanded, setWorksExpanded] = useState(false);
+  const [logosExpanded, setLogosExpanded] = useState(false);
+  const [cols, setCols] = useState(() =>
+    typeof window !== 'undefined' ? getGridCols(window.innerWidth) : { works: 4, logos: 4 }
+  );
   const [workLightboxIdx, setWorkLightboxIdx] = useState<number | null>(null);
   const [logoLightboxIdx, setLogoLightboxIdx] = useState<number | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const worksGridRef = useRef<HTMLDivElement>(null);
+  const logosSectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleResize = () => setCols(getGridCols(window.innerWidth));
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -43,6 +64,34 @@ const Gallery = () => {
       : activeFilter === 'branding'
         ? []
         : SHOWCASE_WORKS.filter((item) => item.category === activeFilter);
+
+  const initialWorksCount = cols.works * 2;
+  const hasMoreWorks = filteredItems.length > initialWorksCount;
+  const visibleWorks =
+    worksExpanded || !hasMoreWorks ? filteredItems : filteredItems.slice(0, initialWorksCount);
+  const remainingWorks = filteredItems.length - initialWorksCount;
+
+  const initialLogosCount = cols.logos * 2;
+  const hasMoreLogos = LOGO_SHEETS.length > initialLogosCount;
+  const visibleLogos =
+    logosExpanded || !hasMoreLogos ? LOGO_SHEETS : LOGO_SHEETS.slice(0, initialLogosCount);
+  const remainingLogos = LOGO_SHEETS.length - initialLogosCount;
+
+  const handleToggleWorks = () => {
+    if (worksExpanded && worksGridRef.current) {
+      const top = worksGridRef.current.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+    setWorksExpanded((prev) => !prev);
+  };
+
+  const handleToggleLogos = () => {
+    if (logosExpanded && logosSectionRef.current) {
+      const top = logosSectionRef.current.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+    setLogosExpanded((prev) => !prev);
+  };
 
   const workLightboxItems: LightboxItem[] = filteredItems.map((item) => ({
     title: item.title,
@@ -124,6 +173,8 @@ const Gallery = () => {
                 key={cat.id}
                 onClick={() => {
                   setActiveFilter(cat.id);
+                  setWorksExpanded(false);
+                  setLogosExpanded(false);
                   setWorkLightboxIdx(null);
                   setLogoLightboxIdx(null);
                 }}
@@ -148,48 +199,77 @@ const Gallery = () => {
 
         {/* Minimal Visual-First Cards — Title ONLY on Hover */}
         {!showLogosOnly && filteredItems.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-16">
-            {filteredItems.map((item, idx) => (
-              <button
-                key={item.id}
-                onClick={() => setWorkLightboxIdx(idx)}
-                aria-label={item.title}
-                className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/60 hover:border-coral-400/80 shadow-lg transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-coral-400"
-              >
-                <img
-                  src={assetUrl(item.image)}
-                  alt={item.title}
-                  loading="lazy"
-                  className={`w-full h-full object-cover ${
-                    item.scrollable
-                      ? 'object-top'
-                      : item.aspect === 'portrait' || item.category === 'character'
-                        ? 'object-center'
-                        : 'object-top'
-                  } group-hover:scale-105 transition-transform duration-500`}
-                />
+          <div ref={worksGridRef} className="mb-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              {visibleWorks.map((item, idx) => (
+                <button
+                  key={item.id}
+                  onClick={() => setWorkLightboxIdx(idx)}
+                  aria-label={item.title}
+                  className="group relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-700/60 hover:border-coral-400/80 shadow-lg transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-coral-400"
+                >
+                  <img
+                    src={assetUrl(item.image)}
+                    alt={item.title}
+                    loading="lazy"
+                    className={`w-full h-full object-cover ${
+                      item.scrollable
+                        ? 'object-top'
+                        : item.aspect === 'portrait' || item.category === 'character'
+                          ? 'object-center'
+                          : 'object-top'
+                    } group-hover:scale-105 transition-transform duration-500`}
+                  />
 
-                {/* Minimal hover scrim showing ONLY the project title */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
-                  <h3 className="text-white font-semibold text-sm sm:text-base leading-snug translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                    {item.title}
-                  </h3>
-                </div>
-
-                {/* Subtle play icon only for videos (no text clutter) */}
-                {item.mediaType === 'video' && (
-                  <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 group-hover:bg-coral-500/90 text-white backdrop-blur-sm flex items-center justify-center transition-all duration-300 group-hover:scale-110">
-                    <Play className="w-4 h-4 ml-0.5" />
+                  {/* Minimal hover scrim showing ONLY the project title */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
+                    <h3 className="text-white font-semibold text-sm sm:text-base leading-snug translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                      {item.title}
+                    </h3>
                   </div>
-                )}
-              </button>
-            ))}
+
+                  {/* Subtle play icon only for videos (no text clutter) */}
+                  {item.mediaType === 'video' && (
+                    <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 group-hover:bg-coral-500/90 text-white backdrop-blur-sm flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+                      <Play className="w-4 h-4 ml-0.5" />
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
+
+            {hasMoreWorks && (
+              <div className="flex justify-center mt-10">
+                <button
+                  onClick={handleToggleWorks}
+                  className="group inline-flex items-center space-x-2 px-7 py-3 rounded-full bg-slate-900/80 hover:bg-coral-500 text-slate-200 hover:text-white border border-slate-600 hover:border-coral-400 font-semibold text-sm shadow-lg transition-all duration-300 hover:scale-105"
+                >
+                  {worksExpanded ? (
+                    <>
+                      <span>See Less</span>
+                      <ChevronUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
+                    </>
+                  ) : (
+                    <>
+                      <span>See More</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-white/10 text-slate-300 group-hover:text-white">
+                        +{remainingWorks}
+                      </span>
+                      <ChevronDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </div>
         )}
 
         {/* Brand Identity & Logo Systems — Minimal Hover-Title Cards */}
         {showLogoStrip && (
-          <div className={showLogosOnly ? '' : 'pt-12 border-t border-slate-700/70'}>
+          <div
+            ref={logosSectionRef}
+            className={showLogosOnly ? '' : 'pt-12 border-t border-slate-700/70'}
+          >
             <div className="mb-8">
               <h3 className="text-2xl md:text-3xl font-bold text-white">
                 Brand <span className="text-coral-400">Identity</span>
@@ -197,7 +277,7 @@ const Gallery = () => {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-              {LOGO_SHEETS.map((logo, idx) => (
+              {visibleLogos.map((logo, idx) => (
                 <button
                   key={logo.id}
                   onClick={() => setLogoLightboxIdx(idx)}
@@ -218,6 +298,30 @@ const Gallery = () => {
                 </button>
               ))}
             </div>
+
+            {hasMoreLogos && (
+              <div className="flex justify-center mt-10">
+                <button
+                  onClick={handleToggleLogos}
+                  className="group inline-flex items-center space-x-2 px-7 py-3 rounded-full bg-slate-900/80 hover:bg-coral-500 text-slate-200 hover:text-white border border-slate-600 hover:border-coral-400 font-semibold text-sm shadow-lg transition-all duration-300 hover:scale-105"
+                >
+                  {logosExpanded ? (
+                    <>
+                      <span>See Less</span>
+                      <ChevronUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" />
+                    </>
+                  ) : (
+                    <>
+                      <span>See More</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-white/10 text-slate-300 group-hover:text-white">
+                        +{remainingLogos}
+                      </span>
+                      <ChevronDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>
