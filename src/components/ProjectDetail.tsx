@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle, Play, Expand, Youtube, Instagram, User, Wrench, FileText, Layers } from 'lucide-react';
 import profile from '../assets/profile01.webp';
 import { SHOWCASE_WORKS, LOGO_SHEETS, SOCIAL_LINKS, assetUrl } from '../data/portfolioData';
+import { scrollToSection } from '../utils/scroll';
 import LightboxModal, { LightboxItem } from './LightboxModal';
 
 interface CaseStudyMeta {
@@ -381,7 +382,7 @@ const ProjectDetail = () => {
               </div>
               <div className="hidden sm:block">
                 <p className="text-white font-semibold text-sm leading-tight">Aravindhan P</p>
-                <p className="text-slate-400 text-xs leading-tight">Motion Graphics · Video Editor</p>
+                <p className="text-slate-400 text-xs leading-tight">Lead Designer · UI/UX & Motion</p>
               </div>
             </div>
           </div>
@@ -559,8 +560,8 @@ const ProjectDetail = () => {
                       item.scrollable ? 'object-top' : 'object-center'
                     } group-hover:scale-105 transition-transform duration-500`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
-                    <h3 className="text-white font-semibold text-sm sm:text-base leading-snug translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 touch:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
+                    <h3 className="text-white font-semibold text-sm sm:text-base leading-snug translate-y-2 touch:translate-y-0 group-hover:translate-y-0 transition-transform duration-300">
                       {item.title}
                     </h3>
                   </div>
@@ -587,7 +588,7 @@ const ProjectDetail = () => {
                 type="button"
                 onClick={() => {
                   navigate('/');
-                  setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 100);
+                  setTimeout(() => scrollToSection('contact'), 100);
                 }}
                 className="bg-coral-500 hover:bg-coral-600 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105"
               >
@@ -597,7 +598,7 @@ const ProjectDetail = () => {
                 type="button"
                 onClick={() => {
                   navigate('/');
-                  setTimeout(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }), 100);
+                  setTimeout(() => scrollToSection('projects'), 100);
                 }}
                 className="border-2 border-slate-600 bg-slate-700/50 text-slate-200 hover:bg-slate-600 px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105"
               >

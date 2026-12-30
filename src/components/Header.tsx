@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, Download, ExternalLink } from 'lucide-react';
 import profile from '../assets/profile01.webp';
+import { scrollToSection } from '../utils/scroll';
 
 const NAV_ITEMS = [
   { label: 'Home', id: 'hero' },
@@ -39,29 +40,14 @@ const Header = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMobileMenuOpen]);
 
-  const scrollToSection = (sectionId: string) => {
-    const performScroll = () => {
-      const targetElement = document.getElementById(sectionId);
-      if (targetElement) {
-        const headerHeight = 80;
-        const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: reducedMotion ? 'auto' : 'smooth',
-        });
-      }
-    };
-
+  const goToSection = (sectionId: string) => {
+    setIsMobileMenuOpen(false);
     if (location.pathname !== '/') {
       navigate('/');
-      setTimeout(performScroll, 100);
+      setTimeout(() => scrollToSection(sectionId), 100);
     } else {
-      performScroll();
+      scrollToSection(sectionId);
     }
-    setIsMobileMenuOpen(false);
   };
 
   const handleDownloadResume = () => {
@@ -82,7 +68,7 @@ const Header = () => {
             {/* Logo */}
             <button
               type="button"
-              onClick={() => (location.pathname === '/' ? scrollToSection('hero') : navigate('/'))}
+              onClick={() => (location.pathname === '/' ? goToSection('hero') : navigate('/'))}
               className="cursor-pointer group flex items-center space-x-3 shrink-0 text-left rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral-400"
               aria-label="Go to top — Aravindhan P"
             >
@@ -100,7 +86,7 @@ const Header = () => {
                   Aravindhan P
                 </span>
                 <span className="block text-xs text-slate-300 leading-tight mt-0.5">
-                  Motion Graphics · Video Editor
+                  Lead Designer · UI/UX & Motion
                 </span>
               </div>
             </button>
@@ -111,7 +97,7 @@ const Header = () => {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => scrollToSection(item.id)}
+                  onClick={() => goToSection(item.id)}
                   className="whitespace-nowrap text-sm font-medium text-slate-300 hover:text-coral-400 transition-colors duration-200 rounded-md px-1 py-1"
                 >
                   {item.label}
@@ -171,7 +157,7 @@ const Header = () => {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => scrollToSection(item.id)}
+                    onClick={() => goToSection(item.id)}
                     className="block w-full text-left text-slate-200 hover:text-coral-400 font-medium py-3 px-4 rounded-xl hover:bg-slate-700 transition-colors duration-200"
                   >
                     {item.label}

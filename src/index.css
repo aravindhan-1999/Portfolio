@@ -5,11 +5,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
     overflow-x: hidden;
+    overflow-x: clip; /* keeps position: sticky working */
     background-color: #0f172a;
     color: #f8fafc;
   }

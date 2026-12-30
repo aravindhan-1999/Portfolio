@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Mail, Phone, MapPin, Linkedin, MessageCircle, Instagram, Facebook, Youtube, Twitter } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook, Youtube } from 'lucide-react';
+import { FaBehance, FaPinterestP, FaXTwitter } from 'react-icons/fa6';
 
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -54,13 +55,13 @@ const Contact = () => {
       url: 'https://www.youtube.com/@sharpartcreations1908'
     },
     { 
-      icon: <Twitter className="w-5 h-5" />, 
-      label: 'Twitter', 
+      icon: <FaXTwitter className="w-5 h-5" />, 
+      label: 'X (Twitter)', 
       color: 'hover:text-blue-300 hover:shadow-blue-300/25',
       url: 'https://x.com/Aravindhan1999'
     },
     { 
-      icon: <MessageCircle className="w-5 h-5" />, 
+      icon: <FaPinterestP className="w-5 h-5" />, 
       label: 'Pinterest', 
       color: 'hover:text-red-500 hover:shadow-red-500/25',
       url: 'https://in.pinterest.com/aravindhan_19/'
@@ -75,27 +76,27 @@ const Contact = () => {
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-blue-500 rounded-full filter blur-3xl animate-pulse delay-1000"></div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className={`text-center mb-10 md:mb-14 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
             Let's Connect <span className="text-coral-400">🤝</span>
           </h2>
-          <p className="text-xl text-slate-300 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto">
             Ready to bring your creative vision to life? Let's collaborate and create something amazing together.
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
           {/* Contact Information with Glassmorphism */}
-          <div className={`bg-slate-800/30 backdrop-blur-md border border-slate-700/50 rounded-3xl p-8 mb-12 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            <div className="text-center mb-8">
+          <div className={`bg-slate-800/30 backdrop-blur-md border border-slate-700/50 rounded-3xl p-5 sm:p-8 mb-10 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <div className="text-center">
               <p className="text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto">
                 Whether you have a project in mind, need creative consultation, or just want to chat about design, 
                 I'm always excited to hear from fellow creatives and potential collaborators.
               </p>
 
               {/* Contact Methods */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-x-3 gap-y-7 sm:gap-6">
                 <a href="mailto:aravindhan1908@gmail.com" className="group text-center">
                   <div className="w-16 h-16 bg-coral-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-coral-400 group-hover:bg-coral-500/30 transition-colors duration-200 mx-auto mb-4 border border-coral-400/20">
                     <Mail className="w-7 h-7" />
@@ -129,9 +130,9 @@ const Contact = () => {
                   <p className="text-white font-medium text-sm">Hosur, India</p>
                 </div>
 
-                <a href="https://www.behance.net/aravindhan-19" target="_blank" rel="noopener noreferrer" className="group text-center">
+                <a href="https://www.behance.net/aravindhan-19" target="_blank" rel="noopener noreferrer" className="group text-center col-span-2 lg:col-span-1">
                   <div className="w-16 h-16 bg-pink-500/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-pink-400 group-hover:bg-pink-500/30 transition-colors duration-200 mx-auto mb-4 border border-pink-400/20">
-                    <MessageCircle className="w-7 h-7" />
+                    <FaBehance className="w-7 h-7" />
                   </div>
                   <p className="text-slate-400 text-sm mb-2">Behance</p>
                   <p className="text-white font-medium text-sm">aravindhan-19</p>
@@ -141,7 +142,7 @@ const Contact = () => {
           </div>
 
           {/* Action Buttons */}
-          <div className={`flex flex-col sm:flex-row gap-6 justify-center items-center mb-16 transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className={`flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-stretch sm:items-center mb-12 transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             <a 
               href="mailto:aravindhan1908@gmail.com"
               className="group bg-gradient-to-r from-coral-500 to-coral-600 hover:from-coral-400 hover:to-coral-500 text-white px-8 py-4 rounded-full font-semibold flex items-center justify-center space-x-3 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-coral-500/25"
@@ -156,7 +157,7 @@ const Contact = () => {
               rel="noopener noreferrer"
               className="group border-2 border-blue-400/50 bg-blue-400/10 backdrop-blur-sm text-blue-400 hover:bg-blue-400 hover:text-white px-8 py-4 rounded-full font-semibold flex items-center justify-center space-x-3 transition-all duration-300 hover:scale-105"
             >
-              <MessageCircle className="w-5 h-5" />
+              <FaBehance className="w-5 h-5" />
               <span>Behance Portfolio</span>
             </a>
 
@@ -173,7 +174,7 @@ const Contact = () => {
         </div>
 
         {/* Footer */}
-        <div className={`mt-20 pt-8 border-t border-slate-700 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className={`mt-12 pt-8 border-t border-slate-700 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Social Media Icons */}
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-6">
             {socialLinks.map((social, index) => (
@@ -193,9 +194,9 @@ const Contact = () => {
 
           <div className="text-center">
             <p className="text-slate-400">
-              Designed & Developed with <span className="text-coral-400">❤️</span> by Aravindhan P
+              Designed & Developed with <span className="text-coral-400">❤️</span> by Aravindhan&nbsp;P
             </p>
-            <p className="text-slate-500 text-sm mt-2">
+            <p className="text-slate-400 text-sm mt-2">
               © 2026 All rights reserved
             </p>
           </div>

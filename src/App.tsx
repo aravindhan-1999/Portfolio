@@ -14,7 +14,7 @@ import ProjectDetail from './components/ProjectDetail';
 
 function HomePage() {
   useEffect(() => {
-    document.title = 'Aravindhan P - Motion Graphics Designer | Video Editor | AI Video Editor';
+    document.title = 'Aravindhan P - Lead Designer | UI/UX, Motion Graphics & AI Video';
 
     const prefersReducedMotion = () =>
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;

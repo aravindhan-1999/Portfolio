@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -18,7 +20,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -39,5 +41,8 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // Styles for screens without hover (phones, tablets)
+    plugin(({ addVariant }) => addVariant('touch', '@media (hover: none)')),
+  ],
 };

@@ -289,7 +289,7 @@ const Projects = () => {
                   setLightboxIndex(null);
                 }}
                 aria-pressed={activeProject === index}
-                className={`px-3.5 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-300 flex items-center space-x-2 ${
+                className={`px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-300 flex items-center space-x-2 ${
                   activeProject === index
                     ? `bg-gradient-to-r ${project.gradient} text-white shadow-lg`
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-600'
@@ -318,7 +318,7 @@ const Projects = () => {
             {/* Project Hero Video / Visual */}
             <div
               ref={videoContainerRef}
-              className="relative overflow-hidden bg-black min-h-[260px] sm:min-h-[320px] lg:min-h-[450px] flex items-center justify-center group"
+              className="relative overflow-hidden bg-black h-[260px] sm:h-[420px] lg:h-auto lg:min-h-[480px] flex items-center justify-center group"
             >
               {current.heroVideo ? (
                 <>
@@ -332,7 +332,7 @@ const Projects = () => {
                     playsInline
                     preload="metadata"
                     onClick={handleTogglePlay}
-                    className="w-full h-full max-h-[520px] object-contain cursor-pointer"
+                    className="absolute inset-0 w-full h-full object-contain cursor-pointer"
                   />
 
                   {/* Top-Right Controls: Mute/Unmute, Play/Pause, Expand */}
@@ -340,7 +340,7 @@ const Projects = () => {
                     <button
                       type="button"
                       onClick={handleToggleMute}
-                      className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-full bg-black/75 hover:bg-coral-500 text-white text-xs font-semibold border border-white/20 backdrop-blur-md transition-colors shadow-lg"
+                      className="inline-flex items-center space-x-1.5 h-10 px-3 rounded-full bg-black/75 hover:bg-coral-500 text-white text-xs font-semibold border border-white/20 backdrop-blur-md transition-colors shadow-lg"
                       aria-label={isMuted ? 'Unmute project video' : 'Mute project video'}
                     >
                       {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -349,7 +349,7 @@ const Projects = () => {
                     <button
                       type="button"
                       onClick={handleTogglePlay}
-                      className="w-9 h-9 rounded-full bg-black/75 hover:bg-coral-500 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-colors shadow-lg"
+                      className="w-10 h-10 rounded-full bg-black/75 hover:bg-coral-500 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-colors shadow-lg"
                       aria-label={isPlaying ? 'Pause video' : 'Play video'}
                     >
                       {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
@@ -357,7 +357,7 @@ const Projects = () => {
                     <button
                       type="button"
                       onClick={handleOpenHero}
-                      className="w-9 h-9 rounded-full bg-black/75 hover:bg-coral-500 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-colors shadow-lg"
+                      className="w-10 h-10 rounded-full bg-black/75 hover:bg-coral-500 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-colors shadow-lg"
                       aria-label="Open full-screen video player"
                       title="Expand full screen"
                     >
@@ -370,7 +370,7 @@ const Projects = () => {
                   type="button"
                   onClick={handleOpenHero}
                   aria-label={`Open ${current.title} preview`}
-                  className="w-full h-full cursor-pointer relative overflow-hidden"
+                  className="absolute inset-0 w-full h-full cursor-pointer overflow-hidden"
                 >
                   <img
                     src={assetUrl(current.heroImage)}
@@ -387,7 +387,7 @@ const Projects = () => {
                   {current.category}
                 </span>
                 {current.heroVideo && (
-                  <span className="inline-flex items-center space-x-1 bg-black/60 backdrop-blur-md text-slate-200 px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/15">
+                  <span className="hidden sm:inline-flex items-center space-x-1 bg-black/60 backdrop-blur-md text-slate-200 px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/15">
                     <span>HD · Original Audio</span>
                   </span>
                 )}
@@ -415,7 +415,7 @@ const Projects = () => {
                 {previews.length > 0 && (
                   <div className="mb-6">
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-                      {projectWorks.length} {projectWorks.length === 1 ? 'piece' : 'pieces'} · click to view
+                      {projectWorks.length} {projectWorks.length === 1 ? 'piece' : 'pieces'} · tap or click to view
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       {previews.map((item, idx) => (

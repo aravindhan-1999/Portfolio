@@ -374,7 +374,7 @@ const UiUxShowcase = () => {
 
   return (
     <section ref={sectionRef} id="uiux" className="py-16 md:py-20 bg-slate-950 relative overflow-hidden scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Heading */}
         <div
           className={`text-center mb-12 transition-all duration-1000 ${
@@ -383,13 +383,13 @@ const UiUxShowcase = () => {
         >
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold uppercase tracking-wider mb-4">
             <Layers className="w-3.5 h-3.5" />
-            <span>Complete UI/UX Case Boards</span>
+            <span>Web & Mobile Design</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-5">
             UI/UX <span className="text-coral-400">Showcase</span>
           </h2>
-          <p className="text-lg text-slate-300 max-w-3xl mx-auto">
-            Explore full-length web pages and complete mobile app flows without cropping. Scroll directly inside each browser frame or click any screen for a full-resolution view.
+          <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto">
+            Websites, dashboards and mobile app screens. Scroll inside a browser frame, or open any screen at full size.
           </p>
         </div>
 
@@ -398,6 +398,8 @@ const UiUxShowcase = () => {
           {UI_UX_PROJECTS.map((proj) => (
             <button
               key={proj.id}
+              type="button"
+              aria-pressed={activeId === proj.id}
               onClick={() => {
                 setActiveId(proj.id);
                 setLightboxIdx(null);
@@ -422,7 +424,7 @@ const UiUxShowcase = () => {
 
         {/* Editorial Multi-Screen Presentation Board */}
         <div
-          className={`bg-gradient-to-br ${board.boardBg} border border-slate-700/80 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl`}
+          className={`bg-gradient-to-br ${board.boardBg} border border-slate-700/80 rounded-3xl p-4 sm:p-8 lg:p-10 shadow-2xl`}
         >
           {/* Board Header */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-6 border-b border-white/10">
@@ -450,14 +452,14 @@ const UiUxShowcase = () => {
           {/* 1. Full-Length Scrollable Web Pages (Browser Mockup Frames) */}
           {fullWebScreens.length > 0 && (
             <div className="mb-10">
-              <div className="flex items-center justify-between gap-3 mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                 <div className="inline-flex items-center space-x-2 text-slate-200 text-sm font-semibold">
                   <Monitor className="w-4 h-4 text-coral-400" />
                   <span>Complete Web Pages ({fullWebScreens.length})</span>
                 </div>
                 <span className="inline-flex items-center space-x-1 text-xs text-slate-400">
                   <ArrowDown className="w-3.5 h-3.5" />
-                  <span>Scroll inside any browser window or click Expand</span>
+                  <span>Scroll inside, or tap Full to enlarge</span>
                 </span>
               </div>
 
@@ -483,7 +485,7 @@ const UiUxShowcase = () => {
                       </div>
                       <button
                         onClick={() => openScreen(screen)}
-                        className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-coral-500/20 hover:bg-coral-500 text-coral-300 hover:text-white text-[11px] font-semibold transition-colors"
+                        className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-full bg-coral-500/20 hover:bg-coral-500 text-coral-300 hover:text-white text-[11px] font-semibold transition-colors"
                       >
                         <Expand className="w-3 h-3" />
                         <span>Full</span>
@@ -491,7 +493,7 @@ const UiUxShowcase = () => {
                     </div>
 
                     {/* Full-Length Scrollable Viewport */}
-                    <div className="h-[440px] sm:h-[520px] overflow-y-auto overflow-x-hidden bg-white scrollbar-thin">
+                    <div className="h-[380px] sm:h-[520px] overflow-y-auto overflow-x-hidden bg-white scrollbar-thin">
                       <img
                         src={assetUrl(screen.image)}
                         alt={screen.title}

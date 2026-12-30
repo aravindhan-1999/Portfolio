@@ -11,16 +11,16 @@ const Showreel = () => {
 
   return (
     <section id="showreel" className="py-14 md:py-20 bg-slate-950 relative overflow-hidden scroll-mt-20">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-coral-500/15 border border-coral-400/30 text-coral-400 text-xs font-semibold uppercase tracking-wider mb-4">
             <Film className="w-3.5 h-3.5" />
             <span>Showreel 2026</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
             Design &amp; Motion <span className="text-coral-400">Showreel</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
             A 3-minute highlight spanning 2D animation, motion graphics, video &amp; VFX, AI films, 3D, UI/UX, branding, illustration, and print.
           </p>
         </div>
@@ -51,20 +51,20 @@ const Showreel = () => {
                 className="absolute inset-0 flex items-center justify-center bg-black/25 hover:bg-black/35 transition-colors cursor-pointer"
                 aria-label="Play Showreel"
               >
-                <div className="w-20 h-20 rounded-full bg-coral-500 hover:bg-coral-400 text-white flex items-center justify-center shadow-2xl shadow-coral-500/40 transition-transform duration-300 group-hover:scale-110">
-                  <Play className="w-9 h-9 ml-1" />
+                <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-coral-500 hover:bg-coral-400 text-white flex items-center justify-center shadow-2xl shadow-coral-500/40 transition-transform duration-300 group-hover:scale-110">
+                  <Play className="w-6 h-6 sm:w-9 sm:h-9 ml-1" />
                 </div>
               </button>
             </>
           )}
         </div>
 
-        <div className="mt-5 text-center">
+        <div className="mt-3 text-center">
           <a
             href={YOUTUBE_WATCH_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 text-sm font-medium text-slate-400 hover:text-coral-400 transition-colors"
+            className="inline-flex items-center space-x-2 py-3 text-sm font-medium text-slate-400 hover:text-coral-400 transition-colors"
           >
             <span>Watch on YouTube</span>
             <ExternalLink className="w-4 h-4" />

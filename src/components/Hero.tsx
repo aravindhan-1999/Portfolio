@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
 import { ArrowRight, Play, Pause } from 'lucide-react';
 import profile from '../assets/profile01.webp';
+import { scrollToSection } from '../utils/scroll';
 
 const WORK_SHOWCASE = [
-  '2D Motion Graphics & After Effects',
+  'Brand Identity & Graphic Design',
+  'UI/UX for Web & Mobile Apps',
+  'Motion Graphics & 2D Animation',
   'Product Explainers & Launch Films',
-  'AI Video Creation (Google Flow)',
-  'Text, Logo & Character Animation',
-  'Compositing, Tracking & Rotoscoping',
-  'Video Editing & Color Grading',
+  'AI Visuals & AI Video (Google Flow)',
+  'Video Editing & Social Reels',
 ];
 
 const Hero = () => {
@@ -33,25 +34,10 @@ const Hero = () => {
     return () => clearInterval(interval);
   }, [isPlaying]);
 
-  const scrollToSection = (sectionId: string) => {
-    const targetElement = document.getElementById(sectionId);
-    if (targetElement) {
-      const headerHeight = 80;
-      const elementPosition = targetElement.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: reducedMotion ? 'auto' : 'smooth',
-      });
-    }
-  };
-
   return (
     <section
       id="hero"
-      className="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden bg-slate-900 py-12 md:py-16"
+      className="relative min-h-[calc(100vh-5rem)] supports-[height:100svh]:min-h-[calc(100svh-5rem)] flex items-center justify-center overflow-hidden bg-slate-900 py-8 md:py-16"
     >
       {/* Animated Background Elements */}
       <div className="absolute inset-0 opacity-10 pointer-events-none" aria-hidden="true">
@@ -71,15 +57,15 @@ const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center max-w-5xl mx-auto px-6">
+      <div className="relative z-10 w-full min-w-0 text-center max-w-5xl mx-auto px-4 sm:px-6">
         {/* Avatar/Profile with attached green availability dot */}
         <div
           className={`mb-6 transition-all duration-500 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          <div className="relative w-40 h-40 mx-auto">
-            <div className="w-40 h-40 rounded-full overflow-hidden border-8 border-white shadow-2xl">
+          <div className="relative w-32 h-32 sm:w-40 sm:h-40 mx-auto">
+            <div className="w-full h-full rounded-full overflow-hidden border-[6px] sm:border-8 border-white shadow-2xl">
               <img
                 src={profile}
                 alt="Aravindhan P"
@@ -90,7 +76,7 @@ const Hero = () => {
               />
             </div>
             <span
-              className="absolute bottom-2 right-2 w-7 h-7 bg-green-400 rounded-full border-4 border-white shadow-md"
+              className="absolute bottom-1 right-1 sm:bottom-2 sm:right-2 w-6 h-6 sm:w-7 sm:h-7 bg-green-400 rounded-full border-4 border-white shadow-md"
               aria-hidden="true"
             />
           </div>
@@ -120,18 +106,21 @@ const Hero = () => {
             </span>
           </h1>
 
-          <p className="text-lg sm:text-xl md:text-2xl text-slate-300 mb-3 max-w-3xl mx-auto leading-relaxed font-medium">
-            Motion Graphics Designer <span className="text-coral-400">|</span> Video Editor{' '}
-            <span className="text-coral-400">|</span> AI Video Editor
+          <p className="text-base min-[360px]:text-lg sm:text-xl md:text-2xl text-slate-300 mb-3 max-w-4xl mx-auto leading-relaxed font-medium">
+            <span className="block sm:inline sm:whitespace-nowrap">Lead Designer</span>
+            <span className="hidden sm:inline text-coral-400"> | </span>
+            <span className="block sm:inline sm:whitespace-nowrap">Graphic &amp; UI/UX Designer</span>
+            <span className="hidden lg:inline text-coral-400"> | </span>
+            <span className="block lg:inline sm:whitespace-nowrap">AI Visual Creator &amp; Video Editor</span>
           </p>
-          <p className="text-sm sm:text-base md:text-lg text-slate-400 mb-7 max-w-2xl mx-auto">
-            3.5 years in motion graphics &amp; video within a 4.5+ year design career — crafting explainers, ads, reels, and launch films with Adobe After Effects &amp; Google Flow.
+          <p className="text-sm sm:text-base md:text-lg text-slate-300 mb-6 sm:mb-7 max-w-2xl mx-auto">
+            4.5+ years across graphic design, brand identity, UI/UX and creative production, including 3.5 years in motion graphics and video editing.
           </p>
         </div>
 
         {/* Dynamic Work Showcase */}
         <div
-          className={`mb-9 flex items-center justify-center transition-all duration-500 delay-200 ${
+          className={`mb-7 sm:mb-9 flex items-center justify-center transition-all duration-500 delay-200 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
@@ -140,7 +129,7 @@ const Hero = () => {
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
               aria-label={isPlaying ? 'Pause rotating highlights' : 'Play rotating highlights'}
-              className="text-coral-400 hover:text-coral-300 transition-colors shrink-0 p-1 rounded-full"
+              className="text-coral-400 hover:text-coral-300 transition-colors shrink-0 w-10 h-10 -my-2 -ml-2 inline-flex items-center justify-center rounded-full"
             >
               {isPlaying ? <Pause size={18} /> : <Play size={18} />}
             </button>

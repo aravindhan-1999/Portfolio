@@ -15,7 +15,7 @@ const getGridCols = (width: number) => {
   if (width >= 1024) return { works: 3, logos: 4 }; // lg
   if (width >= 768) return { works: 2, logos: 3 };  // md
   if (width >= 640) return { works: 2, logos: 2 };  // sm
-  return { works: 1, logos: 2 };                    // mobile
+  return { works: 2, logos: 2 };                    // mobile
 };
 
 const Gallery = () => {
@@ -116,7 +116,7 @@ const Gallery = () => {
 
   return (
     <section ref={sectionRef} id="gallery" className="py-14 md:py-20 bg-slate-800 relative overflow-hidden scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Heading */}
         <div
           className={`text-center mb-12 transition-all duration-1000 ${
@@ -127,11 +127,11 @@ const Gallery = () => {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Selected Work</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-5">
             Creative <span className="text-coral-400">Archive</span>
           </h2>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
-            Tap or click any visual to open full details, audio playback, or scrollable UI pages.
+            Tap or click any piece to see it in full, with sound where available.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-6">
             <a
@@ -157,7 +157,7 @@ const Gallery = () => {
 
         {/* Category Filters (exact 9 showreel categories) */}
         <div
-          className={`flex flex-wrap justify-center gap-2.5 mb-12 transition-all duration-1000 delay-200 ${
+          className={`flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-8 md:mb-12 transition-all duration-1000 delay-200 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
@@ -171,6 +171,8 @@ const Gallery = () => {
             return (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={activeFilter === cat.id}
                 onClick={() => {
                   setActiveFilter(cat.id);
                   setWorksExpanded(false);
@@ -178,7 +180,7 @@ const Gallery = () => {
                   setWorkLightboxIdx(null);
                   setLogoLightboxIdx(null);
                 }}
-                className={`px-4 py-2 rounded-full font-medium text-sm transition-all duration-200 flex items-center space-x-2 ${
+                className={`px-3.5 sm:px-4 py-2 rounded-full font-medium text-xs sm:text-sm transition-all duration-200 flex items-center space-x-2 ${
                   activeFilter === cat.id
                     ? 'bg-coral-500 text-white shadow-lg shadow-coral-500/25'
                     : 'bg-slate-700/80 text-slate-300 hover:bg-slate-600 border border-slate-600'
@@ -200,7 +202,7 @@ const Gallery = () => {
         {/* Minimal Visual-First Cards — Title ONLY on Hover */}
         {!showLogosOnly && filteredItems.length > 0 && (
           <div ref={worksGridRef} className="mb-16">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
               {visibleWorks.map((item, idx) => (
                 <button
                   key={item.id}
@@ -222,8 +224,8 @@ const Gallery = () => {
                   />
 
                   {/* Minimal hover scrim showing ONLY the project title */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
-                    <h3 className="text-white font-semibold text-sm sm:text-base leading-snug translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 touch:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-2.5 sm:p-4 text-left">
+                    <h3 className="text-white font-semibold text-xs sm:text-base leading-snug translate-y-2 touch:translate-y-0 group-hover:translate-y-0 transition-transform duration-300">
                       {item.title}
                     </h3>
                   </div>
@@ -276,7 +278,7 @@ const Gallery = () => {
               </h3>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
               {visibleLogos.map((logo, idx) => (
                 <button
                   key={logo.id}
@@ -290,8 +292,8 @@ const Gallery = () => {
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 text-left">
-                    <h4 className="text-white font-semibold text-sm sm:text-base leading-snug translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 touch:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-2.5 sm:p-4 text-left">
+                    <h4 className="text-white font-semibold text-xs sm:text-base leading-snug translate-y-2 touch:translate-y-0 group-hover:translate-y-0 transition-transform duration-300">
                       {logo.name}
                     </h4>
                   </div>

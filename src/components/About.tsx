@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Download, Award, GraduationCap, Film, BadgeCheck, ExternalLink } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Download, Award, GraduationCap, Film, Palette, BadgeCheck, ExternalLink } from 'lucide-react';
+import { scrollToSection } from '../utils/scroll';
 
 const About = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -22,21 +23,6 @@ const About = () => {
     return () => observer.disconnect();
   }, []);
 
-  const scrollToSection = (sectionId: string) => {
-    const targetElement = document.getElementById(sectionId);
-    if (targetElement) {
-      const headerHeight = 80;
-      const offset = window.innerHeight * 0.05;
-      const elementPosition = targetElement.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerHeight - offset;
-      
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
   const handleDownloadResume = () => {
     const link = document.createElement('a');
     link.href = `${import.meta.env.BASE_URL}Aravindhan_P_Resume.pdf`;
@@ -46,11 +32,18 @@ const About = () => {
     document.body.removeChild(link);
   };
 
+  const stats = [
+    { icon: <Palette className="w-5 h-5" />, value: '4.5+ Years', label: 'Design career' },
+    { icon: <Film className="w-5 h-5" />, value: '3.5 Years', label: 'Motion graphics & video' },
+    { icon: <Award className="w-5 h-5" />, value: '3 Awards', label: 'At ProcessDrive India' },
+    { icon: <GraduationCap className="w-5 h-5" />, value: 'B.E. ECE', label: 'GCE Dharmapuri · 2017–2021' },
+  ];
+
   const awards = [
     {
       title: 'Creative All-Rounder Award',
       meta: 'December 2026 · ProcessDrive India',
-      description: 'Recognized for multidisciplinary creative work, including motion graphics, video and AI visual creativity.'
+      description: 'Recognized for graphic design, UI/UX, motion graphics, video and AI visual creativity.'
     },
     {
       title: 'Extra Mile Award 2025',
@@ -60,7 +53,7 @@ const About = () => {
     {
       title: 'Best Performer Award',
       meta: 'ProcessDrive India',
-      description: 'Recognized for consistently delivering high-quality creative work, including motion graphics.'
+      description: 'Recognized for quality work across graphic design, motion graphics and UI/UX.'
     }
   ];
 
@@ -79,43 +72,31 @@ const About = () => {
         }}></div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className={`text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-5">
             Beyond the <span className="text-coral-400">Pixels</span>
           </h2>
-          <div className="max-w-4xl mx-auto space-y-6 text-lg text-slate-300 leading-relaxed">
+          <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6 text-base sm:text-lg text-slate-300 leading-relaxed">
             <p>
-              Motion graphics and video professional with <span className="text-white font-semibold">3.5 years of relevant experience</span> within a <span className="text-white font-semibold">4.5+ year design career</span>. Using <span className="text-white font-semibold">Adobe After Effects</span> as my primary tool, I handle 2D animation, text &amp; logo animation, compositing, motion tracking, and rotoscoping.
+              I'm a multidisciplinary creative designer and Lead Designer with <span className="text-white font-semibold">4.5+ years of experience</span> across graphic design, brand identity, UI/UX and creative production, including <span className="text-white font-semibold">3.5 years in motion graphics and video editing</span>.
             </p>
             <p>
-              I produce <span className="text-white font-semibold">10+ videos per month</span> (typically 30–60 seconds long) across product explainers, ads, reels, and launch content—combining storyboarding and visual storytelling with Google Flow-based AI video creation and Claude-assisted Adobe tool configuration.
+              I design digital interfaces and marketing assets, create animated content in <span className="text-white font-semibold">Adobe After Effects</span>, and use AI-assisted video workflows. I also lead creative execution, mentor designers, and work with development, marketing and business teams from requirements through final delivery.
             </p>
           </div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-4xl mx-auto mt-8 sm:mt-10">
-            <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
-              <div className="w-10 h-10 bg-coral-500/20 rounded-xl flex items-center justify-center text-coral-400 mx-auto mb-3">
-                <Film className="w-5 h-5" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto mt-8 sm:mt-10">
+            {stats.map((stat) => (
+              <div key={stat.label} className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-4 sm:p-5">
+                <div className="w-10 h-10 bg-coral-500/15 rounded-xl flex items-center justify-center text-coral-400 mx-auto mb-3">
+                  {stat.icon}
+                </div>
+                <p className="text-xl sm:text-2xl font-bold text-white">{stat.value}</p>
+                <p className="text-xs sm:text-sm text-slate-300 mt-1">{stat.label}</p>
               </div>
-              <p className="text-2xl font-bold text-white">3.5 / 4.5+ Yrs</p>
-              <p className="text-sm text-slate-400 mt-1">Motion &amp; Video / Design Career</p>
-            </div>
-            <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
-              <div className="w-10 h-10 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mx-auto mb-3">
-                <Award className="w-5 h-5" />
-              </div>
-              <p className="text-2xl font-bold text-white">3 Awards</p>
-              <p className="text-sm text-slate-400 mt-1">At ProcessDrive India</p>
-            </div>
-            <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
-              <div className="w-10 h-10 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 mx-auto mb-3">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <p className="text-2xl font-bold text-white">B.E. ECE</p>
-              <p className="text-sm text-slate-400 mt-1">GCE Dharmapuri · 2017–2021</p>
-            </div>
+            ))}
           </div>
 
           {/* Certification Banner */}

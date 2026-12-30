@@ -1,38 +1,38 @@
 import { useState, useEffect, useRef } from 'react';
-import { Calendar, Users, Zap, Crown, Download, Briefcase, MapPin, Sparkles, GraduationCap, ChevronDown, ChevronUp } from 'lucide-react';
+import { Film, Zap, Crown, Download, Briefcase, MapPin, Sparkles, GraduationCap, ChevronDown, ChevronUp } from 'lucide-react';
 
 const JOURNEY_CARDS = [
   {
     year: '2022',
     title: 'Graphic Designer',
     description:
-      'Joined ProcessDrive India (Tirupattur), building motion graphics, animated storytelling elements, and promotional assets for internal and client projects',
+      'Joined ProcessDrive India in Tirupattur, designing logos, brand identities, websites, social media creatives and marketing collateral.',
     icon: <Zap className="w-5 h-5 sm:w-6 sm:h-6" />,
-    gradient: 'from-blue-500 to-blue-600',
+    accent: 'text-blue-300 bg-blue-500/15 border-blue-400/30',
   },
   {
     year: '2023–24',
-    title: 'Motion & Video Growth',
+    title: 'UI/UX, Motion & Video',
     description:
-      'Produced explainer videos, product animations, and social media reels with Adobe After Effects as primary tool alongside DaVinci Resolve',
-    icon: <Users className="w-5 h-5 sm:w-6 sm:h-6" />,
-    gradient: 'from-purple-500 to-purple-600',
+      'Created UI/UX layouts, wireframes and prototypes, and produced explainer videos, product animations and social media reels.',
+    icon: <Film className="w-5 h-5 sm:w-6 sm:h-6" />,
+    accent: 'text-purple-300 bg-purple-500/15 border-purple-400/30',
   },
   {
     year: '2025',
     title: 'Promoted to Lead Designer',
     description:
-      'Leading motion graphics and video delivery for RentAsst and AIM2C in Hosur (10+ videos/mo, 30–60s). Recognized with Extra Mile Award 2025',
+      'Moved to Hosur to lead design, UI/UX, motion graphics and video for RentAsst and AIM2C. Received the Extra Mile Award 2025.',
     icon: <Crown className="w-5 h-5 sm:w-6 sm:h-6" />,
-    gradient: 'from-emerald-500 to-emerald-600',
+    accent: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/30',
   },
   {
     year: '2026',
-    title: 'AI Video & Certified Lead',
+    title: 'AI Video & Certification',
     description:
-      'Google Flow AI video + Claude-assisted Adobe workflows. Anthropic Claude Certified Associate (Oct 2026) & Creative All-Rounder Award (Dec 2026)',
+      'Added Google Flow and Claude-assisted workflows. Became a Claude Certified Associate (Oct) and received the Creative All-Rounder Award (Dec).',
     icon: <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />,
-    gradient: 'from-yellow-500 to-yellow-600',
+    accent: 'text-coral-300 bg-coral-500/15 border-coral-400/30',
     isHighlight: true,
   },
 ];
@@ -44,9 +44,9 @@ const EXPERIENCES = [
     company: 'ProcessDrive India Pvt. Ltd.',
     location: 'Hosur',
     highlights: [
-      'Lead motion graphics and video delivery for RentAsst and AIM2C, creating promotional videos, product animations and animated brand content.',
-      'Create product explainers, advertisements, social media reels, corporate videos, launch films and character animations, primarily using Adobe After Effects.',
-      'Produce 10+ videos per month, typically 30–60 seconds long, translating requirements into creative concepts, storyboards and final video deliverables.',
+      'Lead multidisciplinary creative delivery for RentAsst and AIM2C across graphic design, brand identity, UI/UX, motion graphics and video production.',
+      'Develop brand identities, marketing creatives and digital communication materials; oversee creative work across product and marketing channels.',
+      'Create product explainers, ads, reels, launch films and character animations in After Effects; produce approximately 10 videos monthly, typically 30–60 seconds long.',
       'Use Google Flow for AI-assisted video creation and Claude to help configure Adobe tools within creative production workflows.',
       'Mentor designers and review motion, video and design deliverables for visual quality, storytelling and brand consistency.',
       'Collaborate with marketing, development and business teams on creative requirements and end-to-end production from concept and storyboard to final delivery.',
@@ -58,7 +58,8 @@ const EXPERIENCES = [
     company: 'ProcessDrive India Pvt. Ltd.',
     location: 'Tirupattur',
     highlights: [
-      'Created motion graphics, animated storytelling elements and promotional content for internal and client-facing projects.',
+      'Designed logos, brand identities, websites, social media creatives and marketing collateral for internal and client-facing projects.',
+      'Created UI/UX layouts, wireframes, prototypes and responsive digital interfaces.',
       'Produced explainer videos, product animations and social media reels, using Adobe After Effects as the primary tool alongside DaVinci Resolve.',
       'Supported product and marketing teams with consistent video and motion assets delivered within deadlines.',
     ],
@@ -107,7 +108,7 @@ const Journey = () => {
             My Creative <span className="text-coral-400">Journey</span>
           </h2>
           <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto mb-7">
-            3.5 years in motion graphics &amp; video within a 4.5+ year design career — from Graphic Designer to Lead Designer at ProcessDrive India.
+            From Graphic Designer to Lead Designer at ProcessDrive India, across design, UI/UX, motion and AI video.
           </p>
 
           <button
@@ -131,30 +132,18 @@ const Journey = () => {
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               <div
-                className={`relative h-full bg-gradient-to-br ${card.gradient} rounded-2xl p-5 sm:p-6 text-white shadow-xl transition-all duration-300 hover:scale-[1.02] overflow-hidden ${
-                  card.isHighlight ? 'ring-2 sm:ring-4 ring-yellow-400/50' : ''
+                className={`h-full bg-slate-900/60 border rounded-2xl p-5 sm:p-6 text-white shadow-xl transition-colors duration-300 hover:border-coral-400/50 ${
+                  card.isHighlight ? 'border-coral-400/50' : 'border-slate-700'
                 }`}
               >
-                <div className="relative z-10 h-full flex flex-col">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center space-x-2">
-                      <Calendar className="w-4 h-4" />
-                      <span className="font-bold text-base sm:text-lg">{card.year}</span>
-                    </div>
-                    {card.isHighlight && (
-                      <div className="w-7 h-7 bg-yellow-400 rounded-full flex items-center justify-center" aria-hidden="true">
-                        <Crown className="w-4 h-4 text-yellow-900" />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-3">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-bold text-lg sm:text-xl text-coral-400">{card.year}</span>
+                  <div className={`w-10 h-10 sm:w-11 sm:h-11 border rounded-xl flex items-center justify-center ${card.accent}`} aria-hidden="true">
                     {card.icon}
                   </div>
-
-                  <h3 className="text-lg sm:text-xl font-bold mb-2 leading-tight">{card.title}</h3>
-                  <p className="text-xs sm:text-sm opacity-95 leading-relaxed flex-grow">{card.description}</p>
                 </div>
+                <h3 className="text-lg sm:text-xl font-bold mb-2 leading-tight">{card.title}</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">{card.description}</p>
               </div>
             </div>
           ))}
@@ -168,7 +157,7 @@ const Journey = () => {
         >
           {EXPERIENCES.map((exp, index) => {
             const isExpanded = Boolean(expandedJobs[index]);
-            const hasMore = exp.highlights.length > 3;
+            const hasMore = exp.highlights.length > 4;
             const visiblePoints = isExpanded || !hasMore ? exp.highlights : exp.highlights.slice(0, 3);
             const remaining = exp.highlights.length - 3;
 
@@ -206,7 +195,7 @@ const Journey = () => {
                     type="button"
                     onClick={() => toggleJob(index)}
                     aria-expanded={isExpanded}
-                    className="mt-4 self-start inline-flex items-center space-x-1.5 text-sm font-semibold text-coral-400 hover:text-coral-300 transition-colors rounded-md py-1"
+                    className="mt-2 self-start inline-flex items-center space-x-1.5 text-sm font-semibold text-coral-400 hover:text-coral-300 transition-colors rounded-md py-2.5"
                   >
                     <span>{isExpanded ? 'Show less' : `Show more (${remaining})`}</span>
                     {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -219,11 +208,11 @@ const Journey = () => {
 
         {/* Education Bar */}
         <div
-          className={`bg-slate-900/40 border border-slate-700/80 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 transition-all duration-1000 delay-400 ${
+          className={`bg-slate-900/40 border border-slate-700/80 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all duration-1000 delay-500 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <div className="flex items-center space-x-4 text-center sm:text-left">
+          <div className="flex items-center space-x-4 text-left">
             <div className="w-11 h-11 sm:w-12 sm:h-12 bg-purple-500/20 border border-purple-400/30 rounded-xl flex items-center justify-center text-purple-400 flex-shrink-0">
               <GraduationCap className="w-6 h-6" />
             </div>
