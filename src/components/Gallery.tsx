@@ -115,7 +115,7 @@ const Gallery = () => {
   }));
 
   return (
-    <section ref={sectionRef} id="gallery" className="py-20 bg-slate-800 relative overflow-hidden">
+    <section ref={sectionRef} id="gallery" className="py-14 md:py-20 bg-slate-800 relative overflow-hidden scroll-mt-20">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <div
@@ -130,8 +130,8 @@ const Gallery = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">
             Creative <span className="text-coral-400">Archive</span>
           </h2>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-            Hover any visual for its title — click to open full details, audio playback, or scrollable UI pages.
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
+            Tap or click any visual to open full details, audio playback, or scrollable UI pages.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-6">
             <a

@@ -310,7 +310,7 @@ const UI_UX_PROJECTS: UiUxProjectBoard[] = [
     title: 'Digitool365 — SaaS Dashboard & Mockup',
     tagline: 'HVAC & Field Service ERP Interface',
     description:
-      'Authentic Digitool365 SaaS analytics dashboard and desktop scheduling mockup built alongside the isometric product illustration suite.',
+      'Digitool365 SaaS analytics dashboard and desktop scheduling mockup built alongside the isometric product illustration suite.',
     accentGradient: 'from-emerald-500 to-teal-600',
     boardBg: 'from-[#0d2825] via-[#10202e] to-[#0f172a]',
     tools: ['Figma', 'Illustrator', 'Photoshop'],
@@ -373,7 +373,7 @@ const UiUxShowcase = () => {
   };
 
   return (
-    <section ref={sectionRef} id="uiux" className="py-20 bg-slate-950 relative overflow-hidden">
+    <section ref={sectionRef} id="uiux" className="py-16 md:py-20 bg-slate-950 relative overflow-hidden scroll-mt-20">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <div

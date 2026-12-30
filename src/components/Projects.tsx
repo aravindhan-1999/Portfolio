@@ -24,7 +24,7 @@ const FEATURED_PROJECTS: FeaturedProjectConfig[] = [
     title: 'Smart Rental Platform',
     subtitle: 'RentAsst · Motion, AI Video, Brand & UI/UX',
     description:
-      'Led motion graphics, AI mascot launch films, product explainers, KPI promo reels, brand identity sheet, SaaS website UI, and mobile app screens—strictly curated from RentAsst deliverables.',
+      'Led motion graphics, AI mascot launch films, product explainers, KPI promo reels, brand identity sheet, SaaS website UI, and mobile app screens for RentAsst.',
     category: 'Lead Project · Full Brand & Video',
     heroImage: 'works/ai/mascot-mobile.webp',
     heroVideo: 'works/ai/mascot-mobile.mp4',
@@ -128,10 +128,13 @@ const FEATURED_PROJECTS: FeaturedProjectConfig[] = [
 const Projects = () => {
   const [activeProject, setActiveProject] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
+  const [isVideoInView, setIsVideoInView] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [isMuted, setIsMuted] = useState(true);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const userPausedRef = useRef(false);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const videoContainerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
@@ -149,6 +152,22 @@ const Projects = () => {
       observer.observe(sectionRef.current);
     }
 
+    return () => observer.disconnect();
+  }, []);
+
+  // Pause hero project video whenever it scrolls off screen
+  useEffect(() => {
+    const el = videoContainerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVideoInView(entry.isIntersecting);
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
@@ -173,14 +192,30 @@ const Projects = () => {
   useEffect(() => {
     const vid = heroVideoRef.current;
     if (!vid || !current.heroVideo) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shouldPlay = isVideoInView && lightboxIndex === null && !userPausedRef.current && !reducedMotion;
+
+    if (!shouldPlay) {
+      vid.pause();
+      setIsPlaying(false);
+      return;
+    }
+
     vid.muted = isMuted;
     vid.volume = 1;
-    vid.play().then(() => setIsPlaying(true)).catch(() => {
-      vid.muted = true;
-      setIsMuted(true);
-      vid.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
-    });
-  }, [current.heroVideo, isMuted]);
+    vid
+      .play()
+      .then(() => setIsPlaying(true))
+      .catch(() => {
+        vid.muted = true;
+        setIsMuted(true);
+        vid
+          .play()
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      });
+  }, [current.heroVideo, isMuted, isVideoInView, lightboxIndex]);
 
   const handleToggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -191,6 +226,7 @@ const Projects = () => {
       vid.muted = nextMuted;
       if (!nextMuted) {
         vid.volume = 1;
+        userPausedRef.current = false;
         vid.play().then(() => setIsPlaying(true)).catch(() => undefined);
       }
     }
@@ -201,8 +237,10 @@ const Projects = () => {
     const vid = heroVideoRef.current;
     if (!vid) return;
     if (vid.paused) {
+      userPausedRef.current = false;
       vid.play().then(() => setIsPlaying(true)).catch(() => undefined);
     } else {
+      userPausedRef.current = true;
       vid.pause();
       setIsPlaying(false);
     }
@@ -218,24 +256,24 @@ const Projects = () => {
   };
 
   return (
-    <section ref={sectionRef} id="projects" className="py-20 bg-slate-900">
-      <div className="max-w-7xl mx-auto px-6">
+    <section ref={sectionRef} id="projects" className="py-16 md:py-20 bg-slate-900 scroll-mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div
-          className={`text-center mb-14 transition-all duration-1000 ${
+          className={`text-center mb-10 md:mb-14 transition-all duration-1000 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
             Featured <span className="text-coral-400">Projects</span>
           </h2>
-          <p className="text-lg text-slate-300 max-w-3xl mx-auto">
-            Strictly separated case studies featuring full-length HD videos with original audio, mute/unmute controls, 2D character animation, AI video, 3D workflows, UI/UX, and client branding.
+          <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto">
+            Selected work across motion graphics, AI video, 2D animation, UI/UX and branding.
           </p>
         </div>
 
         {/* Project Navigation */}
         <div
-          className={`flex flex-wrap justify-center gap-2.5 mb-12 transition-all duration-1000 delay-200 ${
+          className={`flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-8 md:mb-12 transition-all duration-1000 delay-200 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
@@ -244,14 +282,16 @@ const Projects = () => {
             return (
               <button
                 key={project.id}
+                type="button"
                 onClick={() => {
+                  userPausedRef.current = false;
                   setActiveProject(index);
                   setLightboxIndex(null);
-                  setIsPlaying(true);
                 }}
-                className={`px-4 py-2 rounded-full font-semibold text-sm transition-all duration-300 flex items-center space-x-2 ${
+                aria-pressed={activeProject === index}
+                className={`px-3.5 sm:px-4 py-2 rounded-full font-semibold text-xs sm:text-sm transition-all duration-300 flex items-center space-x-2 ${
                   activeProject === index
-                    ? `bg-gradient-to-r ${project.gradient} text-white shadow-lg scale-105`
+                    ? `bg-gradient-to-r ${project.gradient} text-white shadow-lg`
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-600'
                 }`}
               >
@@ -277,7 +317,8 @@ const Projects = () => {
           <div className="grid lg:grid-cols-2 gap-0">
             {/* Project Hero Video / Visual */}
             <div
-              className="relative overflow-hidden bg-black min-h-[320px] lg:min-h-[450px] flex items-center justify-center group"
+              ref={videoContainerRef}
+              className="relative overflow-hidden bg-black min-h-[260px] sm:min-h-[320px] lg:min-h-[450px] flex items-center justify-center group"
             >
               {current.heroVideo ? (
                 <>
@@ -286,7 +327,6 @@ const Projects = () => {
                     key={current.heroVideo}
                     src={assetUrl(current.heroVideo)}
                     poster={assetUrl(current.heroImage)}
-                    autoPlay
                     loop
                     muted={isMuted}
                     playsInline
@@ -298,6 +338,7 @@ const Projects = () => {
                   {/* Top-Right Controls: Mute/Unmute, Play/Pause, Expand */}
                   <div className="absolute top-4 right-4 z-10 flex items-center space-x-2">
                     <button
+                      type="button"
                       onClick={handleToggleMute}
                       className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-full bg-black/75 hover:bg-coral-500 text-white text-xs font-semibold border border-white/20 backdrop-blur-md transition-colors shadow-lg"
                       aria-label={isMuted ? 'Unmute project video' : 'Mute project video'}
@@ -306,6 +347,7 @@ const Projects = () => {
                       <span>{isMuted ? 'Unmute' : 'Sound On'}</span>
                     </button>
                     <button
+                      type="button"
                       onClick={handleTogglePlay}
                       className="w-9 h-9 rounded-full bg-black/75 hover:bg-coral-500 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-colors shadow-lg"
                       aria-label={isPlaying ? 'Pause video' : 'Play video'}
@@ -313,6 +355,7 @@ const Projects = () => {
                       {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
                     </button>
                     <button
+                      type="button"
                       onClick={handleOpenHero}
                       className="w-9 h-9 rounded-full bg-black/75 hover:bg-coral-500 text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-colors shadow-lg"
                       aria-label="Open full-screen video player"
@@ -324,12 +367,15 @@ const Projects = () => {
                 </>
               ) : (
                 <button
+                  type="button"
                   onClick={handleOpenHero}
+                  aria-label={`Open ${current.title} preview`}
                   className="w-full h-full cursor-pointer relative overflow-hidden"
                 >
                   <img
                     src={assetUrl(current.heroImage)}
                     alt={current.title}
+                    loading="lazy"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                 </button>
@@ -349,7 +395,7 @@ const Projects = () => {
             </div>
 
             {/* Project Details */}
-            <div className="p-8 lg:p-10 flex flex-col justify-between">
+            <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
               <div>
                 <div className="flex items-center space-x-3 mb-4">
                   <div
@@ -365,16 +411,17 @@ const Projects = () => {
 
                 <p className="text-slate-300 leading-relaxed mb-6">{current.description}</p>
 
-                {/* Strictly Matched Preview Strip */}
+                {/* Preview Strip */}
                 {previews.length > 0 && (
                   <div className="mb-6">
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-                      {projectWorks.length} Verified {projectWorks.length === 1 ? 'Deliverable' : 'Deliverables'} (click to play / inspect)
+                      {projectWorks.length} {projectWorks.length === 1 ? 'piece' : 'pieces'} · click to view
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       {previews.map((item, idx) => (
                         <button
                           key={item.id}
+                          type="button"
                           onClick={() => {
                             if (heroVideoRef.current) {
                               heroVideoRef.current.pause();
@@ -382,12 +429,14 @@ const Projects = () => {
                             }
                             setLightboxIndex(idx);
                           }}
+                          aria-label={`View ${item.title}`}
                           className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-900 border border-slate-600/70 hover:border-coral-400 transition-all"
                           title={item.title}
                         >
                           <img
                             src={assetUrl(item.image)}
                             alt={item.title}
+                            loading="lazy"
                             className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-300"
                           />
                           {item.video && (
@@ -402,17 +451,12 @@ const Projects = () => {
                     </div>
                   </div>
                 )}
-
-                <div className="bg-slate-700/40 border-l-4 border-coral-400 p-4 rounded-r-lg mb-6">
-                  <p className="text-slate-200 text-sm font-medium italic">
-                    "Every image, animation, and video shown here belongs exclusively to {current.title}."
-                  </p>
-                </div>
               </div>
 
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-3">
                 <button
+                  type="button"
                   onClick={() => navigate(`/project/${current.id}`)}
                   className={`group bg-gradient-to-r ${current.gradient} hover:shadow-lg text-white px-6 py-3 rounded-full font-semibold flex items-center space-x-2 transition-all duration-300 hover:scale-105`}
                 >

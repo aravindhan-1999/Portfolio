@@ -68,7 +68,7 @@ const Contact = () => {
   ];
 
   return (
-    <section ref={sectionRef} id="contact" className="py-20 bg-slate-900 relative overflow-hidden">
+    <section ref={sectionRef} id="contact" className="py-14 md:py-20 bg-slate-900 relative overflow-hidden scroll-mt-20">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-20 w-72 h-72 bg-coral-500 rounded-full filter blur-3xl animate-pulse"></div>
@@ -175,13 +175,14 @@ const Contact = () => {
         {/* Footer */}
         <div className={`mt-20 pt-8 border-t border-slate-700 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Social Media Icons */}
-          <div className="flex justify-center space-x-6 mb-6">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-6">
             {socialLinks.map((social, index) => (
               <a
                 key={index}
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={social.label}
                 className={`w-12 h-12 bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-full flex items-center justify-center text-slate-400 ${social.color} transition-all duration-300 hover:scale-110 hover:shadow-lg`}
                 title={social.label}
               >

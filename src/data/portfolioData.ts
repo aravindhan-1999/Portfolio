@@ -854,7 +854,7 @@ export const SHOWCASE_WORKS: WorkItem[] = [
     category: 'uiux',
     categoryLabel: 'UI/UX Design',
     project: 'External Client',
-    description: 'Authentic Iyarkai Oil ERP dashboard tracking godown stock, oil production, suppliers, and warehouses.',
+    description: 'Iyarkai Oil ERP dashboard tracking godown stock, oil production, suppliers, and warehouses.',
     image: 'works/ui/iyarkai-web-dashboard.webp',
     mediaType: 'image',
     aspect: 'landscape',
@@ -902,7 +902,7 @@ export const SHOWCASE_WORKS: WorkItem[] = [
   {
     id: 'ui-digitool-dashboard',
     title: 'Digitool365 — Analytics Dashboard',
-    subtitle: 'Authentic HVAC SaaS UI',
+    subtitle: 'HVAC SaaS UI',
     category: 'uiux',
     categoryLabel: 'UI/UX Design',
     project: 'Digitool365',

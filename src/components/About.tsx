@@ -65,7 +65,7 @@ const About = () => {
   ];
 
   return (
-    <section ref={sectionRef} id="about" className="py-20 bg-slate-800 relative overflow-hidden">
+    <section ref={sectionRef} id="about" className="py-14 md:py-20 bg-slate-800 relative overflow-hidden scroll-mt-20">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 left-20 w-72 h-72 bg-coral-500 rounded-full filter blur-3xl animate-pulse"></div>
@@ -94,7 +94,7 @@ const About = () => {
           </div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto mt-10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-4xl mx-auto mt-8 sm:mt-10">
             <div className="bg-slate-700/40 backdrop-blur-sm border border-slate-600/60 rounded-2xl p-5">
               <div className="w-10 h-10 bg-coral-500/20 rounded-xl flex items-center justify-center text-coral-400 mx-auto mb-3">
                 <Film className="w-5 h-5" />
@@ -160,7 +160,8 @@ const About = () => {
           
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
-            <button 
+            <button
+              type="button"
               onClick={() => scrollToSection('projects')}
               className="group bg-coral-500 hover:bg-coral-600 text-white px-8 py-3 rounded-full font-semibold flex items-center space-x-2 transition-all duration-300 shadow-lg hover:shadow-coral-500/25 hover:scale-105"
             >
